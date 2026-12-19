@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>業務メニュー</title>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="業務アプリ"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>@media (display-mode:standalone){body{padding-top:env(safe-area-inset-top,0px)!important}body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#2b7a4b;z-index:2147483646;pointer-events:none}#m-close{display:none!important}}</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="業務アプリ"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>body{margin:0;font-family:system-ui,sans-serif;background:#eef0ee;color:#555;min-height:100vh;display:flex;align-items:center;justify-content:center;font-size:16px}</style>
 </head>
 <body>
@@ -20,7 +20,7 @@
   var API="https://script.google.com/macros/s/AKfycbx8F7fUwGlku4gZgP2jjHjasKbTdhNsr_5Jgk9npK7BpPtPEkMxx-InSEhHoFK9vmE_/exec";
   var KEY="gyomu-app-html";
   // 2026-12-19 ホーム画面に置いた時のアイコン・全画面（画面を差し替えた後も head に残す）
-  var PWA='<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="業務アプリ"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>@media (display-mode:standalone){body{padding-top:env(safe-area-inset-top,0px)!important}body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#2b7a4b;z-index:2147483646;pointer-events:none}#m-close{display:none!important}}</style>';
+  var PWA='<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="業務アプリ"><meta name="apple-mobile-web-app-status-bar-style" content="default">';
   var SHIM="<script>(function(){var API="+JSON.stringify(API)+",KEY="+JSON.stringify(KEY)+";"+
     "var q=new URLSearchParams(location.search),p=q.get('p');if(p)window.START_PAGE=p.replace(/[^a-z]/g,'');"+
     "function call(fn,args){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})})"+
