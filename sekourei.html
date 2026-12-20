@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>施工例｜(株)吉川ライフサポート設備</title>
+<meta name="theme-color" content="#1c4385">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;background:#f6f8fa;color:#1d2321;-webkit-text-size-adjust:100%;padding:0 0 calc(40px + env(safe-area-inset-bottom))}
+.hd{background:#1c4385;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 18px;text-align:center}
+.hd small{display:block;font-size:12.5px;opacity:.85;letter-spacing:.04em}
+.hd h1{margin:6px 0 6px;font-size:26px;letter-spacing:.08em}
+.hd p{margin:0;font-size:14px;line-height:1.6;opacity:.95}
+.wrap{max-width:560px;margin:0 auto;padding:14px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.it{display:block;background:#fff;border:1px solid #d5dce3;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(30,50,80,.06);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.it:active{transform:scale(.97)}
+.it .im{position:relative;aspect-ratio:4/3;background:#e8edf2}
+.it img{width:100%;height:100%;object-fit:cover;display:block}
+.it .n{position:absolute;right:6px;bottom:6px;background:rgba(28,67,133,.88);color:#fff;font-size:11.5px;font-weight:700;border-radius:20px;padding:2px 8px}
+.it b{display:block;font-size:15px;padding:8px 10px 10px;line-height:1.35}
+.note{font-size:13px;color:#69736f;text-align:center;margin:16px 4px 0;line-height:1.6}
+.lnk{display:block;text-align:center;margin:14px auto 0;font-size:15px;font-weight:700;color:#1c4385}
+.dt{display:none}
+.dt.on{display:block}.ls.off{display:none}
+.back{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:15px;font-weight:700;color:#1c4385;background:none;border:0;padding:6px 2px;cursor:pointer}
+.dt h2{font-size:22px;margin:4px 2px 12px}
+.case{background:#fff;border:1px solid #d5dce3;border-radius:16px;padding:12px;margin:0 0 14px;box-shadow:0 2px 8px rgba(30,50,80,.06)}
+.case h3{font-size:16px;margin:0 0 10px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ba.one{grid-template-columns:1fr}
+.ba figure{margin:0;position:relative}
+.ba img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:#e8edf2}
+.ba figcaption{position:absolute;left:6px;top:6px;font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:2px 8px;background:#7b8590}
+.ba figure.a figcaption{background:#e0752b}
+.go{display:block;width:100%;text-align:center;text-decoration:none;font-size:18px;font-weight:800;color:#fff;background:#06c755;border-radius:14px;padding:16px 10px;margin:6px 0 10px;box-shadow:0 4px 12px rgba(6,199,85,.25)}
+.go small{display:block;font-size:12.5px;font-weight:600;opacity:.92;margin-top:3px}
+.zm{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:9}
+.zm.on{display:flex}.zm img{max-width:100%;max-height:100%}
+</style></head><body>
+<div class="hd"><small>(株)吉川ライフサポート設備</small><h1>施工例</h1><p>気になる工事を押すと、工事前と工事後の写真をご覧いただけます。</p></div>
+<div class="wrap">
+ <div class="ls" id="ls"><div class="grid" id="g"></div>
+  <p class="note">写真のない工事も承っております。</p>
+  <a class="lnk" href="sekou.html">できる工事の一覧を見る ›</a>
+  <a class="lnk" href="mitsumori.html">かんたん見積もりを依頼する ›</a>
+ </div>
+ <div class="dt" id="dt"></div>
+</div>
+<div class="zm" id="zm"><img id="zi" alt=""></div>
+<script>
+var G=[
+ {t:"トイレの交換・改修",w:"トイレの交換",c:[["r13","トイレの交換",1],["p11","トイレの改修（壁紙・床・タンクレス）",1],["p12","和式トイレを洋式に",1]]},
+ {t:"浴室・ユニットバス",w:"浴室のリフォーム",c:[["p04","タイルの浴室をユニットバスに",1],["p03","浴室をユニットバスに",1],["r11","浴槽・風呂釜の交換",1]]},
+ {t:"キッチン・流し台",w:"キッチンの交換",c:[["r01","システムキッチンの取付",1],["p22","システムキッチンの交換",1],["q01","流し台の交換",1]]},
+ {t:"給湯器・エコキュート",w:"給湯器・エコキュートの交換",c:[["p14","エコキュートの交換",1],["q04","エコキュートの交換",1],["p17","ガス給湯器の新設",1]]},
+ {t:"灯油ボイラー",w:"灯油ボイラーの交換",c:[["q06","灯油ボイラーの交換",1],["p19","灯油ボイラーの交換",1],["p20","灯油ボイラーの交換",1]]},
+ {t:"洗面化粧台",w:"洗面化粧台の交換",c:[["p08","洗面化粧台の取付",1]]},
+ {t:"レンジフード",w:"レンジフードの交換",c:[["r07","レンジフードの交換",1]]},
+ {t:"床の張替え",w:"床の張替え",c:[["p26","床の張替え（フローリング）",1],["p07","台所の床の張替え",1]]},
+ {t:"手すりの取付",w:"手すりの取付",c:[["r04","階段の手すり",1],["r05","廊下の手すり",1],["r06","玄関スロープの手すり",1]]},
+ {t:"窓の交換",w:"窓の交換",c:[["q07","浴室の窓をガラリ窓から引違い窓に",1]]},
+ {t:"ブロック塀・フェンス",w:"ブロック塀・フェンスの工事",c:[["p01","ブロック塀をフェンスに",1],["p02","曲がったフェンスの修理",1]]},
+ {t:"テラス屋根",w:"テラス屋根の張替え",c:[["p09","テラス屋根（波板）の張替え",1]]},
+ {t:"ガスファンヒーター",w:"ガスファンヒーターの設置",c:[["p21","ガスファンヒーターの設置",0]]}
+];
+var $=function(i){return document.getElementById(i)},P="hp/";
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+$("g").innerHTML=G.map(function(x,i){var c=x.c[0];return '<a class="it" href="#'+i+'"><div class="im"><img loading="lazy" src="'+P+c[0]+'_after.jpg" alt=""><span class="n">'+x.c.length+'件</span></div><b>'+esc(x.t)+'</b></a>'}).join("");
+function show(){var h=location.hash.slice(1),x=G[+h];
+ if(h===""||!x){$("dt").className="dt";$("ls").className="ls";return}
+ $("ls").className="ls off";$("dt").className="dt on";
+ var u="mitsumori.html?w="+encodeURIComponent(x.w);
+ $("dt").innerHTML='<button class="back" onclick="history.back()">‹ 施工例の一覧</button><h2>'+esc(x.t)+'</h2>'+
+  '<a class="go" href="'+u+'">この工事の見積もりを依頼する<small>写真を送るだけで、かんたんにお見積もり</small></a>'+
+  x.c.map(function(c){return '<div class="case"><h3>'+esc(c[1])+'</h3><div class="ba'+(c[2]?'':' one')+'">'+(c[2]?'<figure><img src="'+P+c[0]+'_before.jpg" alt=""><figcaption>工事前</figcaption></figure>':'')+'<figure class="a"><img src="'+P+c[0]+'_after.jpg" alt=""><figcaption>工事後</figcaption></figure></div></div>'}).join("")+
+  '<a class="go" href="'+u+'">この工事の見積もりを依頼する<small>写真を送るだけで、かんたんにお見積もり</small></a>';
+ scrollTo(0,0)}
+addEventListener("hashchange",show);show();
+document.addEventListener("click",function(e){var t=e.target;if(t.tagName==="IMG"&&t.closest(".ba")){$("zi").src=t.src;$("zm").className="zm on"}else if(t.closest("#zm"))$("zm").className="zm"});
+</script>
+</body></html>
