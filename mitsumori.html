@@ -44,11 +44,11 @@ input:focus,textarea:focus{outline:none;border-color:#1c4385;box-shadow:0 0 0 3p
 <div class="hd"><small>(株)吉川ライフサポート設備</small><h1>かんたん見積もり</h1><p>写真を撮って送るだけ。<br>お見積もりを LINE でお届けします。</p></div>
 <div class="wrap" id="main">
   <div class="card"><label class="h" for="nm">お名前<i>必須</i></label><input type="text" id="nm" autocomplete="name" placeholder="例：吉川 太郎" maxlength="40"></div>
-  <div class="card"><label class="h" for="bd">工事の内容<i>必須</i></label><textarea id="bd" maxlength="2000" placeholder="例：台所の水道の根元から水が漏れています。交換したいです。"></textarea><p class="ex">場所・困っていること・ご希望など、分かる範囲でかまいません。</p></div>
+  <div class="card"><label class="h" for="bd">工事の内容<i>必須</i></label><textarea id="bd" maxlength="2000" placeholder="例：台所の水道の蛇口の根元から水が漏れています。"></textarea><p class="ex">場所・困っていること・ご希望など、分かる範囲でかまいません。</p></div>
   <div class="card"><label class="h">写真<i class="o">あれば</i></label>
     <button type="button" class="add" id="addb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2.2l1.4-2h6.8l1.4 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg>写真を追加</button>
     <input type="file" id="fi" accept="image/*" multiple hidden>
-    <div class="ph" id="ph"></div><p class="cnt" id="cnt">全体・近く・型番のシールなどの写真があると、お見積もりが早くなります（20枚まで）。</p></div>
+    <div class="ph" id="ph"></div><p class="cnt" id="cnt">全体・近く・型番のシールなどの写真があると、お見積もりがスムーズです（20枚まで）。</p></div>
   <button type="button" class="ok" id="ok">OK</button>
   <p class="nt">「OK」を押すと送信します。内容を確認して、担当者から LINE でご連絡します。</p>
 </div>
@@ -60,7 +60,7 @@ var $=function(i){return document.getElementById(i)};
 try{var sv=localStorage.getItem("ylsc-name");if(sv)$("nm").value=sv}catch(e){}try{var qw=new URLSearchParams(location.search).get("w");if(qw)$("bd").value="【"+qw.slice(0,60)+"】\n"}catch(e){}
 function paint(){
   var h="";files.forEach(function(f,i){h+='<div class="t"><img src="'+f.u+'" alt=""><button type="button" data-rm="'+i+'" aria-label="この写真を外す">×</button></div>'});
-  $("ph").innerHTML=h;$("cnt").textContent=files.length?("写真 "+files.length+" 枚（20枚まで）"):"全体・近く・型番のシールなどの写真があると、お見積もりが早くなります（20枚まで）。";
+  $("ph").innerHTML=h;$("cnt").textContent=files.length?("写真 "+files.length+" 枚（20枚まで）"):"全体・近く・型番のシールなどの写真があると、お見積もりがスムーズです（20枚まで）。";
   $("addb").style.display=files.length>=MAX?"none":"";
   var on=$("nm").value.trim()&&($("bd").value.trim());$("ok").className="ok"+(on?" on":"")}
 $("addb").onclick=function(){$("fi").click()};
