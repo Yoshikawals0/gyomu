@@ -57,7 +57,7 @@ input:focus,textarea:focus{outline:none;border-color:#1c4385;box-shadow:0 0 0 3p
 var API="https://script.google.com/macros/s/AKfycbx8F7fUwGlku4gZgP2jjHjasKbTdhNsr_5Jgk9npK7BpPtPEkMxx-InSEhHoFK9vmE_/exec";
 var MAX=20,files=[],busy=false;
 var $=function(i){return document.getElementById(i)};
-try{var sv=localStorage.getItem("ylsc-name");if(sv)$("nm").value=sv}catch(e){}
+try{var sv=localStorage.getItem("ylsc-name");if(sv)$("nm").value=sv}catch(e){}try{var qw=new URLSearchParams(location.search).get("w");if(qw)$("bd").value="【"+qw.slice(0,60)+"】\n"}catch(e){}
 function paint(){
   var h="";files.forEach(function(f,i){h+='<div class="t"><img src="'+f.u+'" alt=""><button type="button" data-rm="'+i+'" aria-label="この写真を外す">×</button></div>'});
   $("ph").innerHTML=h;$("cnt").textContent=files.length?("写真 "+files.length+" 枚（20枚まで）"):"全体・近く・型番のシールなどの写真があると、お見積もりが早くなります（20枚まで）。";
