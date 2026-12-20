@@ -49,7 +49,7 @@ input:focus,textarea:focus{outline:none;border-color:#1c4385;box-shadow:0 0 0 3p
     <button type="button" class="add" id="addb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2.2l1.4-2h6.8l1.4 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg>写真を追加</button>
     <input type="file" id="fi" accept="image/*" multiple hidden>
     <div class="ph" id="ph"></div><p class="cnt" id="cnt">全体・近く・型番のシールなどの写真があると、お見積もりがスムーズです（20枚まで）。</p></div>
-  <div class="card"><label class="h">ご希望<i class="o">あれば</i></label><label class="ck"><input type="checkbox" id="c1">下見に来てほしい</label><label class="ck"><input type="checkbox" id="c2">ほかにも相談したいことがある</label></div>
+  <div class="card"><label class="h">ご希望</label><label class="ck"><input type="checkbox" id="c0">写真だけで簡単見積もり</label><label class="ck"><input type="checkbox" id="c1">下見に来てほしい</label><label class="ck"><input type="checkbox" id="c2">ほかにも相談したいことがある</label></div>
   <button type="button" class="ok" id="ok">OK</button>
   <p class="nt">「OK」を押すと送信します。内容を確認して、担当者から LINE でご連絡します。</p>
 </div>
@@ -80,7 +80,7 @@ $("ok").onclick=function(){
   var show=function(){ov('<b style="font-size:18px">送信しています…</b><p>'+(n?("写真 "+i+" / "+n+" 枚"):"")+'</p><div class="bar"><i style="width:'+(n?Math.round(i/n*90):60)+'%"></i></div><p style="font-size:13px;color:#69736f">終わるまで、この画面のままお待ちください。</p>')};
   show();
   var next=function(){if(i>=n)return Promise.resolve();return shrink(files[i].f).then(function(b){return call("uploadPhoto",[b,"image/jpeg",{customer:nm,work:"かんたん見積もり"}])}).then(function(r){ids.push(r.id);i++;show();return next()})};
-  next().then(function(){return call("custReq",[{name:nm,body:bd+($("c1").checked||$("c2").checked?"\n\n【ご希望】"+[$("c1").checked?"下見に来てほしい":"",$("c2").checked?"ほかにも相談したいことがある":""].filter(Boolean).join("・"):""),photos:ids}])}).then(function(r){
+  next().then(function(){return call("custReq",[{name:nm,body:bd+($("c0").checked||$("c1").checked||$("c2").checked?"\n\n【ご希望】"+[$("c0").checked?"写真だけで簡単見積もり":"",$("c1").checked?"下見に来てほしい":"",$("c2").checked?"ほかにも相談したいことがある":""].filter(Boolean).join("・"):""),photos:ids}])}).then(function(r){
     var o=$("ov");if(o)o.remove();
     var url="https://line.me/R/oaMessage/@365qfwrx/?"+encodeURIComponent("かんたん見積もり 受付番号 "+r.no);
     $("main").innerHTML='<div class="card done"><div class="ck">✓</div><h2>受け付けました</h2><div class="no">'+r.no+'</div><p>受付番号です。<br>下のボタンを押して、LINE のトークで<br>そのまま「送信」してください。</p><a class="lb" href="'+url+'">LINE で受付番号を送る</a><p style="font-size:13.5px;color:#69736f;margin-top:14px">内容を確認して、担当者から LINE でご連絡します。<br>ありがとうございました。</p></div>';
