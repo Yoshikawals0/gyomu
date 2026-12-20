@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>かんたん見積もり｜(株)吉川ライフサポート設備</title>
+<meta name="theme-color" content="#1c4385">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;background:#f6f8fa;color:#1d2321;-webkit-text-size-adjust:100%;padding:0 0 calc(40px + env(safe-area-inset-bottom))}
+.hd{background:#1c4385;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 20px;text-align:center}
+.hd small{display:block;font-size:12.5px;opacity:.85;letter-spacing:.04em}
+.hd h1{margin:6px 0 6px;font-size:26px;letter-spacing:.06em}
+.hd p{margin:0;font-size:14.5px;line-height:1.6;opacity:.95}
+.wrap{max-width:520px;margin:0 auto;padding:16px 14px}
+.card{background:#fff;border:1px solid #d5dce3;border-radius:16px;padding:16px 16px 18px;margin:0 0 14px;box-shadow:0 2px 8px rgba(30,50,80,.06)}
+label.h{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;margin:0 0 9px}
+label.h i{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:#e0752b;border-radius:6px;padding:2px 7px}
+label.h i.o{background:#8d98a2}
+input[type=text],textarea{width:100%;font:inherit;font-size:18px;padding:12px 13px;border:1.5px solid #c3ccd4;border-radius:12px;background:#fff;color:inherit;-webkit-appearance:none;appearance:none}
+textarea{min-height:130px;line-height:1.55;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:#1c4385;box-shadow:0 0 0 3px rgba(28,67,133,.15)}
+.ex{font-size:13px;color:#69736f;margin:7px 2px 0;line-height:1.55}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ph .t{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#eef1f4}
+.ph .t img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .t button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;line-height:30px;padding:0}
+.add{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border:2px dashed #1c4385;border-radius:14px;background:#f2f6fc;color:#1c4385;font-size:18px;font-weight:800}
+.add svg{width:28px;height:28px}
+.cnt{font-size:13px;color:#69736f;margin:8px 2px 0}
+.ok{display:block;width:100%;padding:17px;border:0;border-radius:14px;font-size:21px;font-weight:800;letter-spacing:.1em;background:#fff;color:#8d98a2;border:1.5px solid #c3ccd4;margin-top:6px}
+.ok.on{background:#e8890c;color:#fff;border-color:#e8890c;box-shadow:0 4px 12px rgba(232,137,12,.35)}
+.nt{font-size:12.5px;color:#69736f;line-height:1.6;margin:12px 4px 0}
+.ov{position:fixed;inset:0;background:rgba(20,30,45,.55);display:flex;align-items:center;justify-content:center;z-index:9;padding:20px}
+.ov .b{background:#fff;border-radius:18px;padding:26px 22px;max-width:360px;width:100%;text-align:center}
+.ov .b p{margin:10px 0 0;font-size:16px;line-height:1.6}
+.bar{height:10px;border-radius:99px;background:#e6ebf0;overflow:hidden;margin-top:14px}.bar i{display:block;height:100%;width:0;background:#1c4385;transition:width .3s}
+.done{text-align:center}
+.done .ck{width:76px;height:76px;margin:6px auto 4px;border-radius:50%;background:#2b7a4b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:44px}
+.done h2{font-size:22px;margin:10px 0 4px}
+.done .no{display:inline-block;font-size:28px;font-weight:800;letter-spacing:.08em;color:#1c4385;background:#eef3fb;border-radius:12px;padding:8px 18px;margin:10px 0 6px}
+.done p{font-size:15px;line-height:1.7;margin:8px 0}
+.lb{display:block;width:100%;padding:16px;border-radius:14px;background:#06c755;color:#fff;font-size:18px;font-weight:800;text-decoration:none;margin-top:14px}
+.err{color:#c62828;font-size:14px;margin-top:10px;line-height:1.6}
+</style></head><body>
+<div class="hd"><small>(株)吉川ライフサポート設備</small><h1>かんたん見積もり</h1><p>写真を撮って送るだけ。<br>お見積もりを LINE でお届けします。</p></div>
+<div class="wrap" id="main">
+  <div class="card"><label class="h" for="nm">お名前<i>必須</i></label><input type="text" id="nm" autocomplete="name" placeholder="例：吉川 太郎" maxlength="40"></div>
+  <div class="card"><label class="h" for="bd">工事の内容<i>必須</i></label><textarea id="bd" maxlength="2000" placeholder="例：台所の水道の根元から水が漏れています。交換したいです。"></textarea><p class="ex">場所・困っていること・ご希望など、分かる範囲でかまいません。</p></div>
+  <div class="card"><label class="h">写真<i class="o">あれば</i></label>
+    <button type="button" class="add" id="addb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2.2l1.4-2h6.8l1.4 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg>写真を追加</button>
+    <input type="file" id="fi" accept="image/*" multiple hidden>
+    <div class="ph" id="ph"></div><p class="cnt" id="cnt">全体・近く・型番のシールなどの写真があると、お見積もりが早くなります（20枚まで）。</p></div>
+  <button type="button" class="ok" id="ok">OK</button>
+  <p class="nt">「OK」を押すと送信します。内容を確認して、担当者から LINE でご連絡します。</p>
+</div>
+<script>
+(function(){
+var API="https://script.google.com/macros/s/AKfycbx8F7fUwGlku4gZgP2jjHjasKbTdhNsr_5Jgk9npK7BpPtPEkMxx-InSEhHoFK9vmE_/exec";
+var MAX=20,files=[],busy=false;
+var $=function(i){return document.getElementById(i)};
+try{var sv=localStorage.getItem("ylsc-name");if(sv)$("nm").value=sv}catch(e){}
+function paint(){
+  var h="";files.forEach(function(f,i){h+='<div class="t"><img src="'+f.u+'" alt=""><button type="button" data-rm="'+i+'" aria-label="この写真を外す">×</button></div>'});
+  $("ph").innerHTML=h;$("cnt").textContent=files.length?("写真 "+files.length+" 枚（20枚まで）"):"全体・近く・型番のシールなどの写真があると、お見積もりが早くなります（20枚まで）。";
+  $("addb").style.display=files.length>=MAX?"none":"";
+  var on=$("nm").value.trim()&&($("bd").value.trim());$("ok").className="ok"+(on?" on":"")}
+$("addb").onclick=function(){$("fi").click()};
+$("fi").onchange=function(){var a=[].slice.call(this.files||[]);a.slice(0,MAX-files.length).forEach(function(f){files.push({f:f,u:URL.createObjectURL(f)})});this.value="";paint()};
+$("ph").onclick=function(e){var b=e.target.closest("[data-rm]");if(!b)return;var f=files.splice(+b.dataset.rm,1)[0];try{URL.revokeObjectURL(f.u)}catch(_){}paint()};
+$("nm").oninput=$("bd").oninput=paint;
+function shrink(file){return new Promise(function(res,rej){var img=new Image();img.onload=function(){var M=1920,w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,M/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.82).split(",")[1])};img.onerror=rej;img.src=URL.createObjectURL(file)})}
+function call(fn,args){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"error");return j.result})}
+function ov(html){var o=$("ov");if(!o){o=document.createElement("div");o.id="ov";o.className="ov";document.body.appendChild(o)}o.innerHTML='<div class="b">'+html+'</div>';return o}
+$("ok").onclick=function(){
+  if(busy)return;var nm=$("nm").value.trim(),bd=$("bd").value.trim();
+  if(!nm){$("nm").focus();alert("お名前を入れてください。");return}
+  if(!bd){$("bd").focus();alert("工事の内容を入れてください。");return}
+  busy=true;try{localStorage.setItem("ylsc-name",nm)}catch(e){}
+  var ids=[],n=files.length,i=0;
+  var show=function(){ov('<b style="font-size:18px">送信しています…</b><p>'+(n?("写真 "+i+" / "+n+" 枚"):"")+'</p><div class="bar"><i style="width:'+(n?Math.round(i/n*90):60)+'%"></i></div><p style="font-size:13px;color:#69736f">終わるまで、この画面のままお待ちください。</p>')};
+  show();
+  var next=function(){if(i>=n)return Promise.resolve();return shrink(files[i].f).then(function(b){return call("uploadPhoto",[b,"image/jpeg",{customer:nm,work:"かんたん見積もり"}])}).then(function(r){ids.push(r.id);i++;show();return next()})};
+  next().then(function(){return call("custReq",[{name:nm,body:bd,photos:ids}])}).then(function(r){
+    var o=$("ov");if(o)o.remove();
+    var url="https://line.me/R/oaMessage/@365qfwrx/?"+encodeURIComponent("かんたん見積もり 受付番号 "+r.no);
+    $("main").innerHTML='<div class="card done"><div class="ck">✓</div><h2>受け付けました</h2><div class="no">'+r.no+'</div><p>受付番号です。<br>下のボタンを押して、LINE のトークで<br>そのまま「送信」してください。</p><a class="lb" href="'+url+'">LINE で受付番号を送る</a><p style="font-size:13.5px;color:#69736f;margin-top:14px">内容を確認して、担当者から LINE でご連絡します。<br>ありがとうございました。</p></div>';
+    window.scrollTo(0,0);busy=false
+  }).catch(function(e){busy=false;ov('<b style="font-size:18px">送信できませんでした</b><p>電波の良い所で、もう一度「OK」を押してください。</p><button type="button" class="ok on" id="ovx" style="margin-top:14px">閉じる</button>');$("ovx").onclick=function(){$("ov").remove()}})};
+paint();
+})();
+</script>
+</body></html>
