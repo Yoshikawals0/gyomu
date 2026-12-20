@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>施工例｜(株)吉川ライフサポート設備</title>
+<title>ビフォーアフター｜(株)吉川ライフサポート設備</title>
 <meta name="theme-color" content="#1c4385">
 <style>
 *{box-sizing:border-box}html,body{margin:0}
@@ -36,12 +36,12 @@ body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu G
 .go small{display:block;font-size:12.5px;font-weight:600;opacity:.92;margin-top:3px}
 .zm{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:9}
 .zm.on{display:flex}.zm img{max-width:100%;max-height:100%}
-</style></head><body>
-<div class="hd"><small>(株)吉川ライフサポート設備</small><h1>施工例</h1><p>気になる工事を押すと、工事前と工事後の写真をご覧いただけます。</p></div>
+</style><style>.hd{padding:calc(12px + env(safe-area-inset-top)) 16px 13px}.hd small{font-size:11px}.hd h1{font-size:20px;margin:3px 0 3px}.hd p{font-size:12.5px}.it b{font-size:13.5px;padding:6px 9px 8px}.it .n{font-size:10.5px}.dt h2{font-size:18px;margin:2px 2px 10px}.case{padding:10px;border-radius:14px;margin:0 0 10px}.case h3{font-size:14px;margin:0 0 8px}.go{font-size:15.5px;padding:12px 10px;border-radius:12px}.go small{font-size:11px}.back{font-size:14px}.lnk{font-size:13.5px}.note{font-size:12px}</style></head><body>
+<div class="hd"><small>(株)吉川ライフサポート設備</small><h1>ビフォーアフター</h1><p>工事前と工事後の写真です。気になる工事を押してください。</p></div>
 <div class="wrap">
  <div class="ls" id="ls"><div class="grid" id="g"></div>
   <p class="note">写真のない工事も承っております。</p>
-  <a class="lnk" href="sekou.html">できる工事の一覧を見る ›</a>
+  <a class="lnk" href="sekou.html">こんな工事ができます ›</a>
   <a class="lnk" href="mitsumori.html">かんたん見積もりを依頼する ›</a>
  </div>
  <div class="dt" id="dt"></div>
@@ -70,10 +70,10 @@ function show(){var h=location.hash.slice(1),x=G[+h];
  if(h===""||!x){$("dt").className="dt";$("ls").className="ls";return}
  $("ls").className="ls off";$("dt").className="dt on";
  var u="mitsumori.html?w="+encodeURIComponent(x.w);
- $("dt").innerHTML='<button class="back" onclick="history.back()">‹ 施工例の一覧</button><h2>'+esc(x.t)+'</h2>'+
-  '<a class="go" href="'+u+'">この工事の見積もりを依頼する<small>写真を送るだけで、かんたんにお見積もり</small></a>'+
+ $("dt").innerHTML='<button class="back" onclick="history.back()">‹ ビフォーアフターの一覧</button><h2>'+esc(x.t)+'</h2>'+
+  '<a class="go" href="'+u+'">この工事の見積もりを相談する<small>写真を送るだけで、かんたんにお見積もり</small></a>'+
   x.c.map(function(c){return '<div class="case"><h3>'+esc(c[1])+'</h3><div class="ba'+(c[2]?'':' one')+'">'+(c[2]?'<figure><img src="'+P+c[0]+'_before.jpg" alt=""><figcaption>工事前</figcaption></figure>':'')+'<figure class="a"><img src="'+P+c[0]+'_after.jpg" alt=""><figcaption>工事後</figcaption></figure></div></div>'}).join("")+
-  '<a class="go" href="'+u+'">この工事の見積もりを依頼する<small>写真を送るだけで、かんたんにお見積もり</small></a>';
+  '<a class="go" href="'+u+'">この工事の見積もりを相談する<small>写真を送るだけで、かんたんにお見積もり</small></a>';
  scrollTo(0,0)}
 addEventListener("hashchange",show);show();
 document.addEventListener("click",function(e){var t=e.target;if(t.tagName==="IMG"&&t.closest(".ba")){$("zi").src=t.src;$("zm").className="zm on"}else if(t.closest("#zm"))$("zm").className="zm"});

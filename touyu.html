@@ -41,8 +41,17 @@ input:focus,textarea:focus{outline:none;border-color:#1c4385;box-shadow:0 0 0 3p
 .lb{display:block;width:100%;padding:16px;border-radius:14px;background:#06c755;color:#fff;font-size:18px;font-weight:800;text-decoration:none;margin-top:14px}
 .err{color:#c62828;font-size:14px;margin-top:10px;line-height:1.6}
 .kd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kd button{font:inherit;font-size:22px;font-weight:800;padding:18px 6px;border-radius:14px;border:2px solid #c3ccd4;background:#fff;color:#1d2321}.kd button small{display:block;font-size:12.5px;font-weight:600;color:#69736f;margin-top:3px}.kd button[aria-pressed=true]{border-color:#c0661b;background:#fff4e8;color:#a24f0d;box-shadow:0 0 0 3px rgba(224,117,43,.18)}.kd button[aria-pressed=true] small{color:#a24f0d}
-.hd.k{background:#a24f0d}</style></head><body>
-<div class="hd k"><small>(株)吉川ライフサポート設備</small><h1>灯油の注文</h1><p>お名前と数を選んで「OK」を押すだけ。</p></div>
+.hd.k{background:#a24f0d}</style><style>/* 2026-12-21 すっきり（文字・押す所を少し小さく） */
+.hd{padding:calc(12px + env(safe-area-inset-top)) 16px 13px}.hd small{font-size:11px}.hd h1{font-size:20px;margin:3px 0 3px}.hd p{font-size:12.5px}
+.wrap{padding:12px 12px}.card{padding:12px 13px 13px;margin:0 0 10px;border-radius:14px}
+label.h{font-size:14.5px;margin:0 0 7px}label.h i{font-size:10.5px}
+input[type=text],textarea{font-size:16px;padding:9px 11px;border-radius:10px}textarea{min-height:90px}
+.kd{gap:8px}.kd button{font-size:16.5px;padding:10px 6px;border-radius:12px;border-width:1.5px}.kd button small{font-size:11px;margin-top:1px}
+.ok{font-size:17px;padding:12px;border-radius:12px}.nt{font-size:11.5px}
+.add{font-size:15px;padding:11px}.add svg{width:22px;height:22px}.ex{font-size:12px}
+.done .ck{width:58px;height:58px;font-size:32px}.done h2{font-size:18px}.done .no{font-size:22px;padding:6px 14px}.done p{font-size:14px}.lb{font-size:15.5px;padding:12px}
+</style></head><body>
+<div class="hd k"><small>(株)吉川ライフサポート設備</small><h1>灯油の注文</h1><p>お名前と数を選んで「OK」を押すだけ（いくつでも選べます）</p></div>
 <div class="wrap" id="main">
   <div class="card"><label class="h" for="nm">お名前<i>必須</i></label><input type="text" id="nm" autocomplete="name" placeholder="お名前" maxlength="40"></div>
   <div class="card"><label class="h">ご注文<i>必須</i></label>
@@ -53,24 +62,24 @@ input:focus,textarea:focus{outline:none;border-color:#1c4385;box-shadow:0 0 0 3p
 </div>
 <script>
 (function(){
-var API="https://script.google.com/macros/s/AKfycbx8F7fUwGlku4gZgP2jjHjasKbTdhNsr_5Jgk9npK7BpPtPEkMxx-InSEhHoFK9vmE_/exec";var kind="",busy=false;var $=function(i){return document.getElementById(i)};
+var API="https://script.google.com/macros/s/AKfycbx8F7fUwGlku4gZgP2jjHjasKbTdhNsr_5Jgk9npK7BpPtPEkMxx-InSEhHoFK9vmE_/exec";var kinds=[],kind="",busy=false;var $=function(i){return document.getElementById(i)};
 try{var sv=localStorage.getItem("ylsc-name");if(sv)$("nm").value=sv}catch(e){}try{var qs=new URLSearchParams(location.search),tk=(qs.get("k")||"").trim()||localStorage.getItem("ylsc-tk")||"";if(qs.get("k"))localStorage.setItem("ylsc-tk",tk);if(tk)call("custWho",[tk]).then(function(r){if(r&&r.ok&&r.name){if(!$("nm").value||qs.get("k"))$("nm").value=r.name;try{localStorage.setItem("ylsc-name",r.name)}catch(e){}}}).catch(function(){})}catch(e){}
-function paint(){[].forEach.call(document.querySelectorAll("[data-k]"),function(b){b.setAttribute("aria-pressed",String(b.dataset.k===kind))});
-  $("nti").style.display=kind==="その他"?"":"none";$("k1n").style.display=kind==="1缶"?"":"none";
-  var on=$("nm").value.trim()&&kind&&(kind!=="その他"||$("nt").value.trim());$("ok").className="ok"+(on?" on":"")}
-$("kd").onclick=function(e){var b=e.target.closest("[data-k]");if(!b)return;kind=b.dataset.k;paint();if(kind==="その他")$("nt").focus()};
+function paint(){[].forEach.call(document.querySelectorAll("[data-k]"),function(b){b.setAttribute("aria-pressed",String(kinds.indexOf(b.dataset.k)>=0))});kind=kinds.length===1?kinds[0]:kinds.length?"その他":"";var oth=kinds.indexOf("その他")>=0;
+  $("nti").style.display=oth?"":"none";$("k1n").style.display=(kinds.length===1&&kinds[0]==="1缶")?"":"none";
+  var on=$("nm").value.trim()&&kinds.length&&(!oth||$("nt").value.trim());$("ok").className="ok"+(on?" on":"")}
+$("kd").onclick=function(e){var b=e.target.closest("[data-k]");if(!b)return;var k=b.dataset.k,i=kinds.indexOf(k);if(i>=0)kinds.splice(i,1);else kinds.push(k);paint();if(k==="その他"&&i<0)$("nt").focus()};
 $("nm").oninput=$("nt").oninput=paint;
 function call(fn,args){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"error");return j.result})}
 function md(s){var p=String(s).split("-").map(Number);var d=new Date(p[0],p[1]-1,p[2]);return (p[1])+"/"+p[2]+"（"+"日月火水木金土"[d.getDay()]+"）"}
 function ov(h){var o=$("ov");if(!o){o=document.createElement("div");o.id="ov";o.className="ov";document.body.appendChild(o)}o.innerHTML='<div class="b">'+h+'</div>'}
 $("ok").onclick=function(){if(busy)return;var nm=$("nm").value.trim(),nt=$("nt").value.trim();
   if(!nm){$("nm").focus();alert("お名前を入れてください。");return}
-  if(!kind){alert("ご注文（1缶・2缶・タンク・その他）を選んでください。");return}
-  if(kind==="その他"&&!nt){$("nt").focus();alert("その他の内容を伝言に書いてください。");return}
+  if(!kinds.length){alert("ご注文（1缶・2缶・タンク・その他）を選んでください。");return}
+  if(kinds.indexOf("その他")>=0&&!nt){$("nt").focus();alert("その他の内容を伝言に書いてください。");return}
   busy=true;try{localStorage.setItem("ylsc-name",nm)}catch(e){}ov('<b style="font-size:18px">送信しています…</b>');
-  call("keroReq",[{name:nm,kind:kind,note:nt}]).then(function(r){try{if(r&&r.tk)localStorage.setItem("ylsc-tk",r.tk)}catch(e){}var o=$("ov");if(o)o.remove();
+  var lab=kinds.join("・");call("keroReq",[{name:nm,kind:kind,note:(kinds.length>1?"【"+lab+"】":"")+nt}]).then(function(r){try{if(r&&r.tk)localStorage.setItem("ylsc-tk",r.tk)}catch(e){}var o=$("ov");if(o)o.remove();
     var url="https://line.me/R/oaMessage/@365qfwrx/?"+encodeURIComponent("灯油の注文 受付番号 "+r.no);
-    $("main").innerHTML='<div class="card done"><div class="ck" style="background:#c0661b">✓</div><h2>ご注文を受け付けました</h2><p style="font-size:18px;font-weight:800;margin:10px 0 2px">'+kind+'</p><p>配達予定日：<b>'+md(r.due)+'</b></p><div class="no">'+r.no+'</div><p>受付番号です。<br>下のボタンを押して、LINE のトークで<br>そのまま「送信」してください。</p><a class="lb" href="'+url+'">LINE で受付番号を送る</a><p style="font-size:13.5px;color:#69736f;margin-top:14px">ありがとうございました。</p></div>';window.scrollTo(0,0);busy=false
+    $("main").innerHTML='<div class="card done"><div class="ck" style="background:#c0661b">✓</div><h2>ご注文を受け付けました</h2><p style="font-size:18px;font-weight:800;margin:10px 0 2px">'+lab+'</p><p>配達予定日：<b>'+md(r.due)+'</b></p><div class="no">'+r.no+'</div><p>受付番号です。<br>下のボタンを押して、LINE のトークで<br>そのまま「送信」してください。</p><a class="lb" href="'+url+'">LINE で受付番号を送る</a><p style="font-size:13.5px;color:#69736f;margin-top:14px">ありがとうございました。</p></div>';window.scrollTo(0,0);busy=false
   }).catch(function(){busy=false;ov('<b style="font-size:18px">送信できませんでした</b><p>電波の良い所で、もう一度「OK」を押してください。</p><button type="button" class="ok on" id="ovx" style="margin-top:14px">閉じる</button>');$("ovx").onclick=function(){$("ov").remove()}})};
 paint();
 })();
