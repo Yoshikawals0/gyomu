@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ご注文｜(株)吉川ライフサポート設備</title>
+<meta name="theme-color" content="#a24f0d">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;background:#f6f8fa;color:#1d2321;-webkit-text-size-adjust:100%;padding:0 0 calc(40px + env(safe-area-inset-bottom))}
+.hd{background:#a24f0d;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 20px;text-align:center}
+.hd small{display:block;font-size:12.5px;opacity:.85;letter-spacing:.04em}
+.hd h1{margin:6px 0 6px;font-size:26px;letter-spacing:.06em}
+.hd p{margin:0;font-size:14.5px;line-height:1.6;opacity:.95}
+.wrap{max-width:520px;margin:0 auto;padding:16px 14px}
+.card{background:#fff;border:1px solid #d5dce3;border-radius:16px;padding:16px 16px 18px;margin:0 0 14px;box-shadow:0 2px 8px rgba(30,50,80,.06)}
+label.h{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;margin:0 0 9px}
+label.h i{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:#e0752b;border-radius:6px;padding:2px 7px}
+label.h i.o{background:#8d98a2}
+input[type=text],textarea{width:100%;font:inherit;font-size:18px;padding:12px 13px;border:1.5px solid #c3ccd4;border-radius:12px;background:#fff;color:inherit;-webkit-appearance:none;appearance:none}
+textarea{min-height:130px;line-height:1.55;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:#1c4385;box-shadow:0 0 0 3px rgba(28,67,133,.15)}
+.ex{font-size:13px;color:#69736f;margin:7px 2px 0;line-height:1.55}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ph .t{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#eef1f4}
+.ph .t img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .t button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;line-height:30px;padding:0}
+.add{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border:2px dashed #1c4385;border-radius:14px;background:#f2f6fc;color:#1c4385;font-size:18px;font-weight:800}
+.add svg{width:28px;height:28px}
+.cnt{font-size:13px;color:#69736f;margin:8px 2px 0}
+.ok{display:block;width:100%;padding:17px;border:0;border-radius:14px;font-size:21px;font-weight:800;letter-spacing:.1em;background:#fff;color:#8d98a2;border:1.5px solid #c3ccd4;margin-top:6px}
+.ok.on{background:#e8890c;color:#fff;border-color:#e8890c;box-shadow:0 4px 12px rgba(232,137,12,.35)}
+.nt{font-size:12.5px;color:#69736f;line-height:1.6;margin:12px 4px 0}
+.ov{position:fixed;inset:0;background:rgba(20,30,45,.55);display:flex;align-items:center;justify-content:center;z-index:9;padding:20px}
+.ov .b{background:#fff;border-radius:18px;padding:26px 22px;max-width:360px;width:100%;text-align:center}
+.ov .b p{margin:10px 0 0;font-size:16px;line-height:1.6}
+.bar{height:10px;border-radius:99px;background:#e6ebf0;overflow:hidden;margin-top:14px}.bar i{display:block;height:100%;width:0;background:#1c4385;transition:width .3s}
+.done{text-align:center}
+.done .ck{width:76px;height:76px;margin:6px auto 4px;border-radius:50%;background:#2b7a4b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:44px}
+.done h2{font-size:22px;margin:10px 0 4px}
+.done .no{display:inline-block;font-size:28px;font-weight:800;letter-spacing:.08em;color:#1c4385;background:#eef3fb;border-radius:12px;padding:8px 18px;margin:10px 0 6px}
+.done p{font-size:15px;line-height:1.7;margin:8px 0}
+.lb{display:block;width:100%;padding:16px;border-radius:14px;background:#06c755;color:#fff;font-size:18px;font-weight:800;text-decoration:none;margin-top:14px}
+.err{color:#c62828;font-size:14px;margin-top:10px;line-height:1.6}
+.ls{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.it>span:nth-child(2){min-width:0;flex:1}
+.it{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid #d5dce3;border-radius:16px;padding:14px 14px;font:inherit;color:inherit;box-shadow:0 2px 8px rgba(30,50,80,.06);text-decoration:none}
+.it:active{transform:scale(.98)}
+.it .ic{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--b);color:var(--k)}
+.it .ic svg{width:30px;height:30px}
+.it b{display:block;font-size:18px;color:var(--k)}.it small{display:block;font-size:13px;color:#69736f;margin-top:2px;line-height:1.45}
+.it .ar{margin-left:auto;color:#b0b8c0;font-size:22px}
+.sel{display:flex;align-items:center;gap:12px;background:#fff7ee;border:1.5px solid #f0c99a;border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.sel b{font-size:18px;color:#a24f0d}.sel button{margin-left:auto;font:inherit;font-size:14px;border:1px solid #c3ccd4;background:#fff;border-radius:10px;padding:7px 12px;color:#4d5a6b}</style></head><body>
+<div class="hd"><small>(株)吉川ライフサポート設備</small><h1>ご注文</h1><p>商品のお取り寄せから取付まで。<br>選んで送るだけで、LINE でご連絡します。</p></div>
+<div class="wrap" id="main">
+ <div class="ls" id="ls"><a class="it" href="touyu.html" style="--k:#a24f0d;--b:#fbeadb"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h6l3 3v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M9 4V2.6h3V4"/><path d="M16 7h2.4l1.6 2.2V12"/><path d="M11 11.5c-1.1 1.4-1.7 2.4-1.7 3.2a1.7 1.7 0 0 0 3.4 0c0-.8-.6-1.8-1.7-3.2z"/></svg></span><span><b>灯油の注文</b><small>2缶から配達します</small></span><span class="ar">›</span></a><a class="it" href="#" data-o="浄水器のカートリッジ" style="--k:#1f6fa8;--b:#e3f0fa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v4l2 3v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V10l2-3z"/><path d="M8 7h8"/><path d="M12 12.5c-1.3 1.6-2 2.7-2 3.6a2 2 0 0 0 4 0c0-.9-.7-2-2-3.6z"/></svg></span><span><b>浄水器のカートリッジ</b><small>お取り寄せ・交換</small></span><span class="ar">›</span></a><a class="it" href="#" data-o="火災報知器の設置・交換" style="--k:#c0392b;--b:#fbe5e3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7"/><circle cx="12" cy="10" r="2.2"/><path d="M8 20h8"/><path d="M12 17v3"/></svg></span><span><b>火災報知器の設置・交換</b><small>住宅用火災警報器（10年ごとの交換）</small></span><span class="ar">›</span></a><a class="it" href="#" data-o="温水洗浄便座の取付・交換" style="--k:#1f6fa8;--b:#e3f0fa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7H6z"/><path d="M4 10h14a4 4 0 0 1-4 5h-1l1 6H8l.8-6A5 5 0 0 1 4 10z"/></svg></span><span><b>温水洗浄便座の取付・交換</b><small>ウォシュレットなど</small></span><span class="ar">›</span></a><a class="it" href="#" data-o="蛇口（水栓）の交換" style="--k:#1f6fa8;--b:#e3f0fa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h9a3 3 0 0 1 3 3v2"/><path d="M8 9V6h6"/><path d="M11 6V4"/><path d="M16 17.5c-.9 1.1-1.3 1.8-1.3 2.4a1.3 1.3 0 0 0 2.6 0c0-.6-.4-1.3-1.3-2.4z"/></svg></span><span><b>蛇口（水栓）の交換</b><small>台所・洗面・浴室・外の蛇口</small></span><span class="ar">›</span></a><a class="it" href="#" data-o="換気扇の交換" style="--k:#5d6763;--b:#eceff1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4c0-3 1-5 3-5s1.5 4-3 5zM13.6 12c3 0 5 1 5 3s-4 1.5-5-3zM12 13.6c0 3-1 5-3 5s-1.5-4 3-5zM10.4 12c-3 0-5-1-5-3s4-1.5 5 3z"/></svg></span><span><b>換気扇の交換</b><small>台所・浴室・トイレ</small></span><span class="ar">›</span></a><a class="it" href="#" data-o="照明（LED）の取付・交換" style="--k:#b8860b;--b:#fbf2d9"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span><b>照明（LED）の取付・交換</b><small>シーリングライト・ダウンライトなど</small></span><span class="ar">›</span></a><a class="it" href="#" data-o="エアコンの取付・交換" style="--k:#2b7a4b;--b:#e2f2e8"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="8" rx="2"/><path d="M5 10h14"/><path d="M7 16c0 1.5-1 2-1 3M12 16v3M17 16c0 1.5 1 2 1 3"/></svg></span><span><b>エアコンの取付・交換</b><small>取り外し・処分もいたします</small></span><span class="ar">›</span></a><a class="it" href="#" data-o="ガスコンロの交換" style="--k:#c0392b;--b:#fbe5e3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="11" rx="2"/><circle cx="8.5" cy="13.5" r="2.2"/><circle cx="15.5" cy="13.5" r="2.2"/><path d="M6 8V6h12v2"/></svg></span><span><b>ガスコンロの交換</b><small>LPガスのコンロ</small></span><span class="ar">›</span></a><a class="it" href="#" data-o="手すりの取付" style="--k:#6b4fa0;--b:#eee8f7"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8"/><path d="M4 8h12a4 4 0 0 1 4 4v8"/><path d="M8 8v12M12 8v12M16 9v11"/></svg></span><span><b>手すりの取付</b><small>玄関・トイレ・浴室・階段</small></span><span class="ar">›</span></a><a class="it" href="#" data-o="網戸の張り替え" style="--k:#5d6763;--b:#eceff1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 9h16M4 15h16M10 3v18M16 3v18"/></svg></span><span><b>網戸の張り替え</b><small>枚数をお知らせください</small></span><span class="ar">›</span></a><a class="it" href="#" data-o="商品の取り寄せ・取付" style="--k:#4d5a6b;--b:#eceff1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><span><b>そのほかの商品の取り寄せ・取付</b><small>品名や品番が分かればお書きください</small></span><span class="ar">›</span></a></div>
+ <div id="fm" hidden>
+  <div class="sel"><b id="sn"></b><button type="button" id="back">選び直す</button></div>
+  <div class="card"><label class="h" for="nm">お名前<i>必須</i></label><input type="text" id="nm" autocomplete="name" placeholder="例：吉川 太郎" maxlength="40"></div>
+  <div class="card"><label class="h" for="bd">ご注文の内容<i>必須</i></label><textarea id="bd" maxlength="2000"></textarea><p class="ex" id="ex"></p></div>
+  <div class="card"><label class="h">写真<i class="o">あれば</i></label>
+    <button type="button" class="add" id="addb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2.2l1.4-2h6.8l1.4 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg>写真を追加</button>
+    <input type="file" id="fi" accept="image/*" multiple hidden>
+    <div class="ph" id="ph"></div><p class="cnt" id="cnt"></p></div>
+  <button type="button" class="ok" id="ok">OK</button>
+  <p class="nt">「OK」を押すと送信します。内容を確認して、担当者から LINE でご連絡します。</p>
+ </div>
+</div>
+<script>
+(function(){
+var API="https://script.google.com/macros/s/AKfycbx8F7fUwGlku4gZgP2jjHjasKbTdhNsr_5Jgk9npK7BpPtPEkMxx-InSEhHoFK9vmE_/exec";
+var HINT={"浄水器のカートリッジ":"例：浄水器の品番（本体やカートリッジに書いてあります）・本数","火災報知器の設置・交換":"例：部屋の数（寝室・階段・台所など）・今付いている物の交換かどうか","温水洗浄便座の取付・交換":"例：今の便座の様子・ご希望の機能（暖房便座・脱臭など）","蛇口（水栓）の交換":"例：場所（台所・洗面など）・困っていること","換気扇の交換":"例：場所・大きさ（分かれば）・動かない／音がうるさい など","照明（LED）の取付・交換":"例：部屋と台数・今の照明の種類","エアコンの取付・交換":"例：部屋の広さ（畳）・台数・今のエアコンの取り外しの有無","ガスコンロの交換":"例：据え置き／ビルトイン・幅（分かれば）","手すりの取付":"例：場所（玄関・トイレ・浴室・階段）・本数","網戸の張り替え":"例：枚数・場所","商品の取り寄せ・取付":"例：品名・品番・数・取付が必要かどうか"};
+var MAX=20,files=[],busy=false,ord="";
+var $=function(i){return document.getElementById(i)};
+var CNT0="品番のシール・今付いている物などの写真があると、ご案内が早くなります（20枚まで）。";
+try{var sv=localStorage.getItem("ylsc-name");if(sv)$("nm").value=sv}catch(e){}
+function pick(o){ord=o;$("sn").textContent=o;$("bd").value="";$("bd").placeholder=HINT[o]||"";$("ex").textContent="分かる範囲でかまいません。";$("ls").hidden=true;$("fm").hidden=false;window.scrollTo(0,0);paint()}
+$("ls").onclick=function(e){var a=e.target.closest("[data-o]");if(!a)return;e.preventDefault();pick(a.dataset.o)};
+$("back").onclick=function(){$("fm").hidden=true;$("ls").hidden=false;window.scrollTo(0,0)};
+function paint(){
+  var h="";files.forEach(function(f,i){h+='<div class="t"><img src="'+f.u+'" alt=""><button type="button" data-rm="'+i+'" aria-label="この写真を外す">×</button></div>'});
+  $("ph").innerHTML=h;$("cnt").textContent=files.length?("写真 "+files.length+" 枚（20枚まで）"):CNT0;
+  $("addb").style.display=files.length>=MAX?"none":"";
+  var on=$("nm").value.trim()&&$("bd").value.trim();$("ok").className="ok"+(on?" on":"")}
+$("addb").onclick=function(){$("fi").click()};
+$("fi").onchange=function(){var a=[].slice.call(this.files||[]);a.slice(0,MAX-files.length).forEach(function(f){files.push({f:f,u:URL.createObjectURL(f)})});this.value="";paint()};
+$("ph").onclick=function(e){var b=e.target.closest("[data-rm]");if(!b)return;var f=files.splice(+b.dataset.rm,1)[0];try{URL.revokeObjectURL(f.u)}catch(_){}paint()};
+$("nm").oninput=$("bd").oninput=paint;
+function shrink(file){return new Promise(function(res,rej){var img=new Image();img.onload=function(){var M=1920,w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,M/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.82).split(",")[1])};img.onerror=rej;img.src=URL.createObjectURL(file)})}
+function call(fn,args){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"error");return j.result})}
+function ov(html){var o=$("ov");if(!o){o=document.createElement("div");o.id="ov";o.className="ov";document.body.appendChild(o)}o.innerHTML='<div class="b">'+html+'</div>';return o}
+$("ok").onclick=function(){
+  if(busy)return;var nm=$("nm").value.trim(),bd=$("bd").value.trim();
+  if(!nm){$("nm").focus();alert("お名前を入れてください。");return}
+  if(!bd){$("bd").focus();alert("ご注文の内容を入れてください。");return}
+  busy=true;try{localStorage.setItem("ylsc-name",nm)}catch(e){}
+  var ids=[],n=files.length,i=0;
+  var show=function(){ov('<b style="font-size:18px">送信しています…</b><p>'+(n?("写真 "+i+" / "+n+" 枚"):"")+'</p><div class="bar"><i style="width:'+(n?Math.round(i/n*90):60)+'%"></i></div><p style="font-size:13px;color:#69736f">終わるまで、この画面のままお待ちください。</p>')};
+  show();
+  var next=function(){if(i>=n)return Promise.resolve();return shrink(files[i].f).then(function(b){return call("uploadPhoto",[b,"image/jpeg",{customer:nm,work:ord}])}).then(function(r){ids.push(r.id);i++;show();return next()})};
+  next().then(function(){return call("custReq",[{name:nm,body:bd,photos:ids,order:ord}])}).then(function(r){
+    var o=$("ov");if(o)o.remove();
+    var url="https://line.me/R/oaMessage/@365qfwrx/?"+encodeURIComponent("ご注文 受付番号 "+r.no);
+    $("main").innerHTML='<div class="card done"><div class="ck">✓</div><h2>ご注文を受け付けました</h2><div class="no">'+r.no+'</div><p>受付番号です。<br>下のボタンを押して、LINE のトークで<br>そのまま「送信」してください。</p><a class="lb" href="'+url+'">LINE で受付番号を送る</a><p style="font-size:13.5px;color:#69736f;margin-top:14px">内容を確認して、担当者から LINE でご連絡します。<br>ありがとうございました。</p></div>';
+    window.scrollTo(0,0);busy=false
+  }).catch(function(e){busy=false;ov('<b style="font-size:18px">送信できませんでした</b><p>電波の良い所で、もう一度「OK」を押してください。</p><button type="button" class="ok on" id="ovx" style="margin-top:14px">閉じる</button>');$("ovx").onclick=function(){$("ov").remove()}})};
+try{var q=new URLSearchParams(location.search).get("o");if(q&&HINT[q])pick(q)}catch(e){}
+})();
+</script>
+</body></html>
