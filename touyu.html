@@ -109,8 +109,8 @@ $("ok").onclick=function(){if(busy)return;var nm=$("nm").value.trim(),nt=kinds.i
   $("cfno").onclick=ovx;$("cfok").onclick=function(){send(nm,nt,lab)}};
 function send(nm,nt,lab){if(busy)return;busy=true;try{localStorage.setItem("ylsc-name",nm)}catch(e){}ov('<b style="font-size:18px">送信しています…</b>');
   call("keroReq",[{name:nm,kind:kind,note:(kinds.length>1?"【"+lab+"】":"")+nt}]).then(function(r){try{if(r&&r.tk)localStorage.setItem("ylsc-tk",r.tk)}catch(e){}addId(r&&r.id);INFO=null;info().catch(function(){});ovx();
-    var url="https://line.me/R/oaMessage/@365qfwrx/?"+encodeURIComponent("灯油の注文 受付番号 "+r.no);
-    $("main").innerHTML='<div class="card done"><div class="ck" style="background:#c0661b">✓</div><h2>ご注文を受け付けました</h2><p style="font-size:18px;font-weight:800;margin:10px 0 2px">'+esc(lab)+'</p><p>配達予定日：<b>'+md(r.due)+'</b></p><div class="no">'+r.no+'</div><p>受付番号です。<br>下のボタンを押して、LINE のトークで<br>そのまま「送信」してください。</p><a class="lb" href="'+url+'">LINE で受付番号を送る</a><button type="button" class="hbtn" id="hist" style="margin-top:14px;width:100%;padding:11px">注文の履歴を見る</button><p style="font-size:13.5px;color:#69736f;margin-top:14px">ありがとうございました。</p></div>';window.scrollTo(0,0);busy=false
+
+    $("main").innerHTML='<div class="card done"><div class="ck" style="background:#c0661b">✓</div><h2>ご注文ありがとうございます</h2><p style="font-size:18px;font-weight:800;margin:10px 0 2px">'+esc(lab)+'</p><p>配達予定日：<b>'+md(r.due)+'</b></p><button type="button" class="hbtn" id="hist" style="margin-top:14px;width:100%;padding:11px">注文の履歴を見る</button></div>';window.scrollTo(0,0);busy=false
   }).catch(function(){busy=false;ov('<b style="font-size:18px">送信できませんでした</b><p>電波の良い所で、もう一度「確認」を押してください。</p><button type="button" class="ok on" id="ovx" style="margin-top:14px">閉じる</button>');$("ovx").onclick=ovx})}
 paint();
 })();
