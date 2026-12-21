@@ -57,7 +57,7 @@ input[type=text],textarea{font-size:16px;padding:9px 11px;border-radius:10px}tex
 .cf .q{margin:16px 0 0;font-size:16.5px;font-weight:800;text-align:center;line-height:1.5}
 .btn2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.btn2 button{font:inherit;font-size:17px;font-weight:800;padding:12px;border-radius:12px;border:1.5px solid #c3ccd4;background:#fff;color:#4d5a6b}.btn2 button.go{background:#e8890c;border-color:#e8890c;color:#fff}
 .hl{list-style:none;margin:0;padding:0}.hl li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:11px 2px;border-bottom:1px solid #e6ebf0;align-items:baseline}.hl li:last-child{border-bottom:0}
-.hl .t{font-size:13px;color:#4d5a6b;white-space:nowrap}.hl .t b{display:block;font-size:14.5px;color:#1d2321}.hl .k{font-size:15.5px;font-weight:800}.hl .s{grid-column:2;font-size:13.5px;font-weight:700;color:#a24f0d}.hl .s.ok{color:#2b7a4b}
+.hl .t{font-size:13px;color:#4d5a6b;white-space:nowrap}.hl .t b{display:block;font-size:14.5px;color:#1d2321}.hl .k{font-size:15.5px;font-weight:800}.hl .s{grid-column:2;font-size:13.5px;font-weight:700;color:#a24f0d}.hl .s.dn{color:#2b7a4b}
 .hh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}.hh b{font-size:16px}</style></head><body>
 <div class="hd k"><small>(株)吉川ライフサポート設備</small><h1>灯油の注文</h1><p>お名前とご注文を選んで「確認」を押してください</p></div>
 <div class="wrap" id="main">
@@ -94,7 +94,7 @@ info().catch(function(){});
 function dt(at){var d=new Date(at);return (d.getMonth()+1)+"/"+d.getDate()+"（"+"日月火水木金土"[d.getDay()]+"）"+d.getHours()+":"+("0"+d.getMinutes()).slice(-2)}
 function histHtml(r){var L=(r&&r.list)||[];if(!L.length)return '<p style="margin:16px 0 4px;color:#69736f">まだ注文の履歴はありません。</p>';
   return '<ul class="hl">'+L.map(function(o){var t=o.at?dt(o.at):(o.orderDate?md(o.orderDate):"");var p=t.split("）");
-    return '<li><div class="t"><b>'+esc(p[0]+(p.length>1?"）":""))+'</b>'+esc(p[1]||"")+'</div><div class="k">'+esc(o.kind||"灯油")+'</div><div class="s'+(o.done?' ok':'')+'">'+(o.done?"配達済み":(o.due?esc(md(o.due))+"配達予定":"配達日は確認中"))+'</div></li>'}).join("")+'</ul>'}
+    return '<li><div class="t"><b>'+esc(p[0]+(p.length>1?"）":""))+'</b>'+esc(p[1]||"")+'</div><div class="k">'+esc(o.kind||"灯油")+'</div><div class="s'+(o.done?' dn':'')+'">'+(o.done?"配達済み":(o.due?esc(md(o.due))+"配達予定":"配達日は確認中"))+'</div></li>'}).join("")+'</ul>'}
 function showHist(){ov('<div style="text-align:left"><div class="hh"><b>注文の履歴</b></div><div id="hl" style="max-height:60vh;overflow:auto">'+(INFO?histHtml(INFO):'<p style="color:#69736f">読み込んでいます…</p>')+'</div><button type="button" class="ok" id="ovx" style="margin-top:12px">閉じる</button></div>');$("ovx").onclick=ovx;
   info().then(function(r){var h=$("hl");if(h)h.innerHTML=histHtml(r)}).catch(function(){var h=$("hl");if(h&&!INFO)h.innerHTML='<p style="color:#c62828">読み込めませんでした。電波の良い所で、もう一度開いてください。</p>'})}
 document.addEventListener("click",function(e){if(e.target.closest("#hist"))showHist()});
