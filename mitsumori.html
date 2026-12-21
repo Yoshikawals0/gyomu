@@ -66,15 +66,15 @@ body{background:#f6f8fa;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
 .acts .ok{width:auto;display:inline-block;padding:10px 26px;font-size:16px;letter-spacing:.05em;border-radius:10px;margin:0}
 .acts .ok.on{background:#e0961a;border-color:#e0961a;box-shadow:none}
 #cf{padding-bottom:10px}#cf .card{padding:10px 12px;margin:0 0 8px;box-shadow:none;border-color:#d5dad7;border-radius:10px}#cf .cfh{font-size:15px}#cf .ph{grid-template-columns:repeat(4,1fr);gap:5px}
-.done{padding:16px 14px!important}</style></head><body>
+.done{padding:16px 14px!important}.nmw{position:relative;display:block}.nmw .sama{position:absolute;top:calc(50% + 1px);transform:translateY(-50%);font-size:16px;font-weight:400;color:#1d2321;pointer-events:none}.nmw .nmm{position:absolute;visibility:hidden;white-space:pre;font-size:16px;font-weight:400;font-family:inherit}</style></head><body>
 <div class="sp"><div class="sp-h"><small>(株)吉川ライフサポート設備</small><h1>かんたん見積もり</h1></div>
 <div id="cf" hidden></div>
 <div id="main">
-  <label class="f">お名前<input type="text" id="nm" autocomplete="name" placeholder="例：田中　太郎" maxlength="40"></label>
+  <label class="f">お名前<span class="nmw"><input type="text" id="nm" autocomplete="name" maxlength="40"><span class="sama" id="sama" hidden>様</span><span class="nmm" id="nmm" aria-hidden="true"></span></span></label>
   <div class="f">写真（<span id="cnt">0</span>枚）
     <div class="pbox"><button type="button" class="padd" id="addb">＋<small>追加</small></button><div class="ph" id="ph"></div></div>
     <input type="file" id="fi" accept="image/*" multiple hidden></div>
-  <label class="f">工事の内容<textarea id="bd" maxlength="2000" rows="3" placeholder="例：台所の蛇口から水が漏れています"></textarea></label>
+  <label class="f">内容<textarea id="bd" maxlength="2000" rows="3" placeholder="例：台所の蛇口から水が漏れています"></textarea></label>
   <input type="checkbox" id="c0" hidden><input type="checkbox" id="c1" hidden><input type="checkbox" id="c2" hidden>
   <div class="acts"><button type="button" class="ok" id="ok">確認</button></div>
 </div></div>
@@ -93,6 +93,7 @@ $("addb").onclick=function(){$("fi").click()};
 $("fi").onchange=function(){var a=[].slice.call(this.files||[]);a.slice(0,MAX-files.length).forEach(function(f){files.push({f:f,u:URL.createObjectURL(f)})});this.value="";paint()};
 $("ph").onclick=function(e){var b=e.target.closest("[data-rm]");if(!b)return;var f=files.splice(+b.dataset.rm,1)[0];try{URL.revokeObjectURL(f.u)}catch(_){}paint()};
 $("nm").oninput=$("bd").oninput=paint;
+/* お名前の後ろに自動で「様」（業務アプリの見積依頼と同じ） */function sama(){var v=$("nm").value.replace(/\s*(様|さま)\s*$/,"");var s=$("sama");if(!v.trim()){s.hidden=true;return}$("nmm").textContent=v;var cs=getComputedStyle($("nm"));s.style.left=(parseFloat(cs.paddingLeft)+$("nmm").offsetWidth+4)+"px";s.hidden=false}$("nm").addEventListener("input",sama);setTimeout(sama,50);setTimeout(sama,1500);
 function shrink(file){return new Promise(function(res,rej){var img=new Image();img.onload=function(){var M=1920,w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,M/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.82).split(",")[1])};img.onerror=rej;img.src=URL.createObjectURL(file)})}
 function call(fn,args){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"error");return j.result})}
 function ov(html){var o=$("ov");if(!o){o=document.createElement("div");o.id="ov";o.className="ov";document.body.appendChild(o)}o.innerHTML='<div class="b">'+html+'</div>';return o}
@@ -102,11 +103,11 @@ function wants(){return[$("c0").checked?"写真だけで簡単見積もり":"",$
 $("ok").onclick=function(){
   if(busy)return;var nm=$("nm").value.trim(),bd=$("bd").value.trim();
   if(!nm){$("nm").focus();alert("お名前を入れてください。");return}
-  if(!bd&&!files.length){$("bd").focus();alert("工事の内容を入れるか、写真を追加してください。");return}
+  if(!bd&&!files.length){$("bd").focus();alert("内容を入れるか、写真を追加してください。");return}
   var w=wants();
   $("cf").innerHTML='<p class="cfh">送信する内容の確認</p>'
     +'<div class="card"><p class="cfl">お名前</p><div class="cfv">'+esc(nm)+' 様</div></div>'
-    +'<div class="card"><p class="cfl">工事の内容</p><div class="cfv'+(bd?'':' no')+'">'+(bd?esc(bd):'（写真で確認）')+'</div></div>'
+    +'<div class="card"><p class="cfl">内容</p><div class="cfv'+(bd?'':' no')+'">'+(bd?esc(bd):'（写真で確認）')+'</div></div>'
     +'<div class="card"><p class="cfl">写真</p>'+(files.length?'<div class="ph">'+files.map(function(f){return '<div class="t"><img src="'+f.u+'" alt=""></div>'}).join("")+'</div><p class="cnt">'+files.length+' 枚</p>':'<div class="cfv no">なし</div>')+'</div>'
     +(w.length?'<div class="card"><p class="cfl">ご希望</p><div class="cfv">'+esc(w.join("\n"))+'</div></div>':'')
     +'<p class="cfq">この内容で送信しますか？</p><div class="btn2"><button type="button" id="cfno">戻る</button><button type="button" class="go" id="cfok">OK</button></div>';
