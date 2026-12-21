@@ -50,15 +50,24 @@ input[type=text],textarea{font-size:16px;padding:9px 11px;border-radius:10px}tex
 .ok{font-size:17px;padding:12px;border-radius:12px}.nt{font-size:11.5px}
 .add{font-size:15px;padding:11px}.add svg{width:22px;height:22px}.ex{font-size:12px}
 .done .ck{width:58px;height:58px;font-size:32px}.done h2{font-size:18px}.done .no{font-size:22px;padding:6px 14px}.done p{font-size:14px}.lb{font-size:15.5px;padding:12px}
-</style></head><body>
-<div class="hd k"><small>(株)吉川ライフサポート設備</small><h1>灯油の注文</h1><p>お名前と数を選んで「OK」を押すだけ（いくつでも選べます）</p></div>
+.dueb{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff4e8;border:1.5px solid #e9b98c;border-radius:14px;padding:10px 13px;margin:0 0 10px}
+.dueb .l{font-size:12.5px;color:#a24f0d;font-weight:700}.dueb .d{font-size:21px;font-weight:800;color:#a24f0d;letter-spacing:.02em}
+.hbtn{font:inherit;font-size:13.5px;font-weight:700;color:#1c4385;background:#fff;border:1.5px solid #9fb4d6;border-radius:10px;padding:8px 11px;white-space:nowrap}
+.cf{text-align:left}.cf dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:7px 12px;font-size:15px}.cf dt{color:#69736f;font-weight:700}.cf dd{margin:0;font-weight:700;word-break:break-all}
+.cf .q{margin:16px 0 0;font-size:16.5px;font-weight:800;text-align:center;line-height:1.5}
+.btn2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.btn2 button{font:inherit;font-size:17px;font-weight:800;padding:12px;border-radius:12px;border:1.5px solid #c3ccd4;background:#fff;color:#4d5a6b}.btn2 button.go{background:#e8890c;border-color:#e8890c;color:#fff}
+.hl{list-style:none;margin:0;padding:0}.hl li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:11px 2px;border-bottom:1px solid #e6ebf0;align-items:baseline}.hl li:last-child{border-bottom:0}
+.hl .t{font-size:13px;color:#4d5a6b;white-space:nowrap}.hl .t b{display:block;font-size:14.5px;color:#1d2321}.hl .k{font-size:15.5px;font-weight:800}.hl .s{grid-column:2;font-size:13.5px;font-weight:700;color:#a24f0d}.hl .s.ok{color:#2b7a4b}
+.hh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}.hh b{font-size:16px}</style></head><body>
+<div class="hd k"><small>(株)吉川ライフサポート設備</small><h1>灯油の注文</h1><p>お名前とご注文を選んで「確認」を押してください</p></div>
 <div class="wrap" id="main">
+  <div class="dueb"><div><div class="l">次回の配達日</div><div class="d" id="due">―</div></div><button type="button" class="hbtn" id="hist">注文の履歴</button></div>
   <div class="card"><label class="h" for="nm">お名前<i>必須</i></label><input type="text" id="nm" autocomplete="name" placeholder="お名前" maxlength="40"></div>
   <div class="card"><label class="h">ご注文<i>必須</i></label>
     <div class="kd" id="kd"><button type="button" data-k="1缶">1缶<small>18L×1</small></button><button type="button" data-k="2缶">2缶<small>18L×2</small></button><button type="button" data-k="タンク">タンク<small>ホームタンクへ</small></button><button type="button" data-k="その他">その他<small>伝言に書いてください</small></button></div><p id="k1n" style="display:none;margin:10px 2px 0;font-size:15px;color:#c0661b;font-weight:700">1缶だけの時は、配達料をいただいております。</p></div>
   <div class="card"><label class="h" for="nt">伝言<i id="nti" style="display:none">必須</i></label><textarea id="nt" maxlength="300" style="min-height:96px"></textarea></div>
-  <button type="button" class="ok" id="ok">OK</button>
-  <p class="nt">「OK」を押すと注文します。配達の日は、次の配達日（ふだんは木曜日）です。</p>
+  <button type="button" class="ok" id="ok">確認</button>
+  <p class="nt">「確認」を押すと、ご注文の内容が出ます。内容を見てから「OK」で注文します。</p>
 </div>
 <script>
 (function(){
@@ -72,15 +81,35 @@ $("nm").oninput=$("nt").oninput=paint;
 function call(fn,args){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"error");return j.result})}
 function md(s){var p=String(s).split("-").map(Number);var d=new Date(p[0],p[1]-1,p[2]);return (p[1])+"/"+p[2]+"（"+"日月火水木金土"[d.getDay()]+"）"}
 function ov(h){var o=$("ov");if(!o){o=document.createElement("div");o.id="ov";o.className="ov";document.body.appendChild(o)}o.innerHTML='<div class="b">'+h+'</div>'}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ovx(){var o=$("ov");if(o)o.remove()}
+/* 次回の配達日：まず次の木曜日を出し、サーバー（keroInfo：決めた配達日があればその日）で直す */
+var DUE="";function nextThu(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+((4-d.getDay()+7)%7));return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function setDue(s){DUE=s;var e=$("due");if(e)e.textContent=md(s)}setDue(nextThu());
+function myIds(){try{return JSON.parse(localStorage.getItem("ylsc-kero")||"[]")}catch(e){return[]}}
+function addId(id){if(!id)return;var a=myIds().filter(function(x){return x!==id});a.unshift(id);try{localStorage.setItem("ylsc-kero",JSON.stringify(a.slice(0,40)))}catch(e){}}
+function curTk(){try{return localStorage.getItem("ylsc-tk")||""}catch(e){return""}}
+var INFO=null;function info(){return call("keroInfo",[curTk(),myIds()]).then(function(r){INFO=r;if(r&&r.due)setDue(r.due);return r})}
+info().catch(function(){});
+function dt(at){var d=new Date(at);return (d.getMonth()+1)+"/"+d.getDate()+"（"+"日月火水木金土"[d.getDay()]+"）"+d.getHours()+":"+("0"+d.getMinutes()).slice(-2)}
+function histHtml(r){var L=(r&&r.list)||[];if(!L.length)return '<p style="margin:16px 0 4px;color:#69736f">まだ注文の履歴はありません。</p>';
+  return '<ul class="hl">'+L.map(function(o){var t=o.at?dt(o.at):(o.orderDate?md(o.orderDate):"");var p=t.split("）");
+    return '<li><div class="t"><b>'+esc(p[0]+(p.length>1?"）":""))+'</b>'+esc(p[1]||"")+'</div><div class="k">'+esc(o.kind||"灯油")+'</div><div class="s'+(o.done?' ok':'')+'">'+(o.done?"配達済み":(o.due?esc(md(o.due))+"配達予定":"配達日は確認中"))+'</div></li>'}).join("")+'</ul>'}
+function showHist(){ov('<div style="text-align:left"><div class="hh"><b>注文の履歴</b></div><div id="hl" style="max-height:60vh;overflow:auto">'+(INFO?histHtml(INFO):'<p style="color:#69736f">読み込んでいます…</p>')+'</div><button type="button" class="ok" id="ovx" style="margin-top:12px">閉じる</button></div>');$("ovx").onclick=ovx;
+  info().then(function(r){var h=$("hl");if(h)h.innerHTML=histHtml(r)}).catch(function(){var h=$("hl");if(h&&!INFO)h.innerHTML='<p style="color:#c62828">読み込めませんでした。電波の良い所で、もう一度開いてください。</p>'})}
+document.addEventListener("click",function(e){if(e.target.closest("#hist"))showHist()});
 $("ok").onclick=function(){if(busy)return;var nm=$("nm").value.trim(),nt=$("nt").value.trim();
   if(!nm){$("nm").focus();alert("お名前を入れてください。");return}
   if(!kinds.length){alert("ご注文（1缶・2缶・タンク・その他）を選んでください。");return}
   if(kinds.indexOf("その他")>=0&&!nt){$("nt").focus();alert("その他の内容を伝言に書いてください。");return}
-  busy=true;try{localStorage.setItem("ylsc-name",nm)}catch(e){}ov('<b style="font-size:18px">送信しています…</b>');
-  var lab=kinds.join("・");call("keroReq",[{name:nm,kind:kind,note:(kinds.length>1?"【"+lab+"】":"")+nt}]).then(function(r){try{if(r&&r.tk)localStorage.setItem("ylsc-tk",r.tk)}catch(e){}var o=$("ov");if(o)o.remove();
+  var lab=kinds.join("・");
+  ov('<div class="cf"><b style="font-size:18px;display:block;text-align:center">ご注文の内容</b><dl><dt>お名前</dt><dd>'+esc(nm)+' 様</dd><dt>ご注文</dt><dd>'+esc(lab)+'</dd>'+(nt?'<dt>伝言</dt><dd style="font-weight:500">'+esc(nt)+'</dd>':'')+'<dt>配達予定</dt><dd>'+esc(md(DUE))+'</dd></dl><p class="q">この内容で注文して<br>よろしいですか？</p><div class="btn2"><button type="button" id="cfno">やめる</button><button type="button" class="go" id="cfok">OK</button></div></div>');
+  $("cfno").onclick=ovx;$("cfok").onclick=function(){send(nm,nt,lab)}};
+function send(nm,nt,lab){if(busy)return;busy=true;try{localStorage.setItem("ylsc-name",nm)}catch(e){}ov('<b style="font-size:18px">送信しています…</b>');
+  call("keroReq",[{name:nm,kind:kind,note:(kinds.length>1?"【"+lab+"】":"")+nt}]).then(function(r){try{if(r&&r.tk)localStorage.setItem("ylsc-tk",r.tk)}catch(e){}addId(r&&r.id);INFO=null;info().catch(function(){});ovx();
     var url="https://line.me/R/oaMessage/@365qfwrx/?"+encodeURIComponent("灯油の注文 受付番号 "+r.no);
-    $("main").innerHTML='<div class="card done"><div class="ck" style="background:#c0661b">✓</div><h2>ご注文を受け付けました</h2><p style="font-size:18px;font-weight:800;margin:10px 0 2px">'+lab+'</p><p>配達予定日：<b>'+md(r.due)+'</b></p><div class="no">'+r.no+'</div><p>受付番号です。<br>下のボタンを押して、LINE のトークで<br>そのまま「送信」してください。</p><a class="lb" href="'+url+'">LINE で受付番号を送る</a><p style="font-size:13.5px;color:#69736f;margin-top:14px">ありがとうございました。</p></div>';window.scrollTo(0,0);busy=false
-  }).catch(function(){busy=false;ov('<b style="font-size:18px">送信できませんでした</b><p>電波の良い所で、もう一度「OK」を押してください。</p><button type="button" class="ok on" id="ovx" style="margin-top:14px">閉じる</button>');$("ovx").onclick=function(){$("ov").remove()}})};
+    $("main").innerHTML='<div class="card done"><div class="ck" style="background:#c0661b">✓</div><h2>ご注文を受け付けました</h2><p style="font-size:18px;font-weight:800;margin:10px 0 2px">'+esc(lab)+'</p><p>配達予定日：<b>'+md(r.due)+'</b></p><div class="no">'+r.no+'</div><p>受付番号です。<br>下のボタンを押して、LINE のトークで<br>そのまま「送信」してください。</p><a class="lb" href="'+url+'">LINE で受付番号を送る</a><button type="button" class="hbtn" id="hist" style="margin-top:14px;width:100%;padding:11px">注文の履歴を見る</button><p style="font-size:13.5px;color:#69736f;margin-top:14px">ありがとうございました。</p></div>';window.scrollTo(0,0);busy=false
+  }).catch(function(){busy=false;ov('<b style="font-size:18px">送信できませんでした</b><p>電波の良い所で、もう一度「確認」を押してください。</p><button type="button" class="ok on" id="ovx" style="margin-top:14px">閉じる</button>');$("ovx").onclick=ovx})}
 paint();
 })();
 </script>
