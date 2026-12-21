@@ -1,3 +1,10 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LINE 友だち追加</title><meta name="robots" content="noindex"></head><body style="font-family:sans-serif;text-align:center;padding:40px 16px;color:#333">
 <p id="m">LINE を開いています…</p><p><a id="a" style="display:inline-block;padding:14px 22px;background:#06c755;color:#fff;border-radius:10px;text-decoration:none;font-weight:700">LINE を開く</a></p>
-<script>(function(){var no=(location.search||"").replace(/^\?/,"").replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,8);var t=no?("登録番号 "+no+"（年賀状）"):"";var u="https://line.me/R/oaMessage/@365qfwrx/"+(t?"?"+encodeURIComponent(t):"");document.getElementById("a").href=u;if(no)document.getElementById("m").textContent="登録番号 "+no+" — LINE を開いています…";location.replace(u)})()</script></body></html>
+<script>(function(){
+/* 2026-12-21：?A033&n=吉川 → LINE のトークに「吉川様／この自動入力された文章のまま、一度送信（送信マーク）をしてください。／（登録番号：A033）」が入った状態で開く */
+var q=(location.search||"").replace(/^\?/,"").split("&"),no="",nm="";
+q.forEach(function(s,i){var kv=s.split("=");if(kv.length>1){if(kv[0]==="n")try{nm=decodeURIComponent(kv[1].replace(/\+/g," "))}catch(e){}if(kv[0]==="no")no=kv[1]}else if(i===0)no=s});
+no=no.replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,8);nm=nm.replace(/[<>]/g,"").trim().slice(0,30);
+var t=no?((nm?nm+"様\n":"")+"この自動入力された文章のまま、一度送信（送信マーク）をしてください。\n（登録番号："+no+"）"):"";
+var u="https://line.me/R/oaMessage/@365qfwrx/"+(t?"?"+encodeURIComponent(t):"");
+document.getElementById("a").href=u;if(no)document.getElementById("m").textContent="LINE を開いています…";location.replace(u)})()</script></body></html>
