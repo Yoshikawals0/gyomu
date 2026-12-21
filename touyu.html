@@ -58,14 +58,16 @@ input[type=text],textarea{font-size:16px;padding:9px 11px;border-radius:10px}tex
 .btn2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.btn2 button{font:inherit;font-size:17px;font-weight:800;padding:12px;border-radius:12px;border:1.5px solid #c3ccd4;background:#fff;color:#4d5a6b}.btn2 button.go{background:#e8890c;border-color:#e8890c;color:#fff}
 .hl{list-style:none;margin:0;padding:0}.hl li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:11px 2px;border-bottom:1px solid #e6ebf0;align-items:baseline}.hl li:last-child{border-bottom:0}
 .hl .t{font-size:13px;color:#4d5a6b;white-space:nowrap}.hl .t b{display:block;font-size:14.5px;color:#1d2321}.hl .k{font-size:15.5px;font-weight:800}.hl .s{grid-column:2;font-size:13.5px;font-weight:700;color:#a24f0d}.hl .s.dn{color:#2b7a4b}
-.hh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}.hh b{font-size:16px}</style></head><body>
+.hh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}.hh b{font-size:16px}/* 2026-12-21 コンパクトに（業務アプリの灯油の注文の形） */.wrap{max-width:440px;padding:10px 10px}.hd{padding:calc(10px + env(safe-area-inset-top)) 14px 10px}.hd h1{font-size:19px}.hd p{font-size:12px}.dueb{padding:7px 11px;margin:0 0 8px;border-radius:12px}.dueb .l{font-size:11.5px}.dueb .d{font-size:18px}.hbtn{font-size:12.5px;padding:6px 9px}.card{padding:11px 12px 12px;margin:0 0 8px}label.h{font-size:13.5px;margin:0 0 5px}label.h.h2{margin-top:11px}.kd{grid-template-columns:repeat(4,1fr);gap:6px}.kd button{font-size:16px;padding:8px 2px}.kd button small{font-size:9.5px;white-space:nowrap}textarea{min-height:64px}.ok{margin-top:2px}.nt{margin-top:8px}</style></head><body>
 <div class="hd k"><small>(株)吉川ライフサポート設備</small><h1>灯油の注文</h1><p>お名前とご注文を選んで「確認」を押してください</p></div>
 <div class="wrap" id="main">
   <div class="dueb"><div><div class="l">次回の配達日</div><div class="d" id="due">―</div></div><button type="button" class="hbtn" id="hist">注文の履歴</button></div>
-  <div class="card"><label class="h" for="nm">お名前<i>必須</i></label><input type="text" id="nm" autocomplete="name" placeholder="お名前" maxlength="40"></div>
-  <div class="card"><label class="h">ご注文<i>必須</i></label>
-    <div class="kd" id="kd"><button type="button" data-k="1缶">1缶<small>18L×1</small></button><button type="button" data-k="2缶">2缶<small>18L×2</small></button><button type="button" data-k="タンク">タンク<small>ホームタンクへ</small></button><button type="button" data-k="その他">その他<small>伝言に書いてください</small></button></div><p id="k1n" style="display:none;margin:10px 2px 0;font-size:15px;color:#c0661b;font-weight:700">1缶だけの時は、配達料をいただいております。</p></div>
-  <div class="card"><label class="h" for="nt">伝言<i id="nti" style="display:none">必須</i></label><textarea id="nt" maxlength="300" style="min-height:96px"></textarea></div>
+  <div class="card">
+    <label class="h" for="nm">お名前</label><input type="text" id="nm" autocomplete="name" placeholder="お名前" maxlength="40">
+    <label class="h h2">ご注文</label>
+    <div class="kd" id="kd"><button type="button" data-k="1缶">1缶<small>18L</small></button><button type="button" data-k="2缶">2缶<small>18L×2</small></button><button type="button" data-k="タンク">タンク<small>ホームタンク</small></button><button type="button" data-k="その他">その他<small>伝言で</small></button></div><p id="k1n" style="display:none;margin:8px 2px 0;font-size:13px;color:#c0661b;font-weight:700">1缶だけの時は、配達料をいただいております。</p>
+    <div id="ntw" hidden><label class="h h2" for="nt">伝言</label><textarea id="nt" maxlength="300" placeholder="例：3缶ほしい／ほかの場所にも入れてほしい など"></textarea></div>
+  </div>
   <button type="button" class="ok" id="ok">確認</button>
   <p class="nt">「確認」を押すと、ご注文の内容が出ます。内容を見てから「OK」で注文します。</p>
 </div>
@@ -74,7 +76,7 @@ input[type=text],textarea{font-size:16px;padding:9px 11px;border-radius:10px}tex
 var API="https://script.google.com/macros/s/AKfycbx8F7fUwGlku4gZgP2jjHjasKbTdhNsr_5Jgk9npK7BpPtPEkMxx-InSEhHoFK9vmE_/exec";var kinds=[],kind="",busy=false;var $=function(i){return document.getElementById(i)};
 try{var sv=localStorage.getItem("ylsc-name");if(sv)$("nm").value=sv}catch(e){}try{var qs=new URLSearchParams(location.search),tk=(qs.get("k")||"").trim()||localStorage.getItem("ylsc-tk")||"";if(qs.get("k"))localStorage.setItem("ylsc-tk",tk);if(tk)call("custWho",[tk]).then(function(r){if(r&&r.ok&&r.name){if(!$("nm").value||qs.get("k"))$("nm").value=r.name;try{localStorage.setItem("ylsc-name",r.name)}catch(e){}}}).catch(function(){})}catch(e){}
 function paint(){[].forEach.call(document.querySelectorAll("[data-k]"),function(b){b.setAttribute("aria-pressed",String(kinds.indexOf(b.dataset.k)>=0))});kind=kinds.length===1?kinds[0]:kinds.length?"その他":"";var oth=kinds.indexOf("その他")>=0;
-  $("nti").style.display=oth?"":"none";$("k1n").style.display=(kinds.length===1&&kinds[0]==="1缶")?"":"none";
+  $("ntw").hidden=!oth;$("k1n").style.display=(kinds.length===1&&kinds[0]==="1缶")?"":"none";
   var on=$("nm").value.trim()&&kinds.length&&(!oth||$("nt").value.trim());$("ok").className="ok"+(on?" on":"")}
 $("kd").onclick=function(e){var b=e.target.closest("[data-k]");if(!b)return;var k=b.dataset.k,i=kinds.indexOf(k);if(i>=0)kinds.splice(i,1);else kinds.push(k);paint();if(k==="その他"&&i<0)$("nt").focus()};
 $("nm").oninput=$("nt").oninput=paint;
@@ -98,7 +100,7 @@ function histHtml(r){var L=(r&&r.list)||[];if(!L.length)return '<p style="margin
 function showHist(){ov('<div style="text-align:left"><div class="hh"><b>注文の履歴</b></div><div id="hl" style="max-height:60vh;overflow:auto">'+(INFO?histHtml(INFO):'<p style="color:#69736f">読み込んでいます…</p>')+'</div><button type="button" class="ok" id="ovx" style="margin-top:12px">閉じる</button></div>');$("ovx").onclick=ovx;
   info().then(function(r){var h=$("hl");if(h)h.innerHTML=histHtml(r)}).catch(function(){var h=$("hl");if(h&&!INFO)h.innerHTML='<p style="color:#c62828">読み込めませんでした。電波の良い所で、もう一度開いてください。</p>'})}
 document.addEventListener("click",function(e){if(e.target.closest("#hist"))showHist()});
-$("ok").onclick=function(){if(busy)return;var nm=$("nm").value.trim(),nt=$("nt").value.trim();
+$("ok").onclick=function(){if(busy)return;var nm=$("nm").value.trim(),nt=kinds.indexOf("その他")>=0?$("nt").value.trim():"";
   if(!nm){$("nm").focus();alert("お名前を入れてください。");return}
   if(!kinds.length){alert("ご注文（1缶・2缶・タンク・その他）を選んでください。");return}
   if(kinds.indexOf("その他")>=0&&!nt){$("nt").focus();alert("その他の内容を伝言に書いてください。");return}
