@@ -49,18 +49,19 @@ input[type=text],textarea{font-size:16px;padding:9px 11px;border-radius:10px}tex
 .ok{font-size:17px;padding:12px;border-radius:12px}.nt{font-size:11.5px}
 .add{font-size:15px;padding:11px}.add svg{width:22px;height:22px}.ex{font-size:12px}
 .done .ck{width:58px;height:58px;font-size:32px}.done h2{font-size:18px}.done .no{font-size:22px;padding:6px 14px}.done p{font-size:14px}.lb{font-size:15.5px;padding:12px}label.ck{font-size:14.5px;padding:8px 2px;gap:10px}label.ck input{width:20px;height:20px}
-</style></head><body>
+.cfh{font-size:17px;font-weight:800;margin:2px 2px 10px}.cfl{font-size:12.5px;color:#69736f;font-weight:700;margin:0 0 5px}.cfv{font-size:15.5px;line-height:1.6;white-space:pre-wrap;word-break:break-all}.cfv.no{color:#8d98a2}.cfq{text-align:center;font-size:17px;font-weight:800;margin:16px 0 4px}.btn2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.btn2 button{font:inherit;font-size:17px;font-weight:800;padding:12px;border-radius:12px;border:1.5px solid #c3ccd4;background:#fff;color:#4d5a6b}.btn2 button.go{background:#e8890c;border-color:#e8890c;color:#fff}</style></head><body>
 <div class="hd"><small>(株)吉川ライフサポート設備</small><h1>かんたん見積もり</h1><p>写真を撮って送るだけ。<br>お見積もりを LINE でお届けします。</p></div>
+<div class="wrap" id="cf" hidden></div>
 <div class="wrap" id="main">
-  <div class="card"><label class="h" for="nm">お名前<i>必須</i></label><input type="text" id="nm" autocomplete="name" placeholder="例：吉川 太郎" maxlength="40"></div>
-  <div class="card"><label class="h" for="bd">工事の内容<i>必須</i></label><textarea id="bd" maxlength="2000" placeholder="例：台所の水道の蛇口の根元から水が漏れています。"></textarea><p class="ex">場所・困っていること・ご希望など、分かる範囲でかまいません。</p></div>
-  <div class="card"><label class="h">写真<i class="o">あれば</i></label>
+  <div class="card"><label class="h" for="nm">お名前</label><input type="text" id="nm" autocomplete="name" placeholder="例：吉川 太郎" maxlength="40"></div>
+  <div class="card"><label class="h" for="bd">工事の内容</label><textarea id="bd" maxlength="2000" placeholder="例：台所の水道の蛇口の根元から水が漏れています。"></textarea><p class="ex">場所・困っていること・ご希望など、分かる範囲でかまいません。</p></div>
+  <div class="card"><label class="h">写真</label>
     <button type="button" class="add" id="addb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2.2l1.4-2h6.8l1.4 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg>写真を追加</button>
     <input type="file" id="fi" accept="image/*" multiple hidden>
     <div class="ph" id="ph"></div><p class="cnt" id="cnt">全体・近く・型番のシールなどの写真があると、お見積もりがスムーズです（20枚まで）。</p></div>
   <div class="card"><label class="h">ご希望</label><label class="ck"><input type="checkbox" id="c0">写真だけで簡単見積もり</label><label class="ck"><input type="checkbox" id="c1">下見に来てほしい</label><label class="ck"><input type="checkbox" id="c2">ほかにも相談したいことがある</label></div>
-  <button type="button" class="ok" id="ok">OK</button>
-  <p class="nt">「OK」を押すと送信します。内容を確認して、担当者から LINE でご連絡します。</p>
+  <button type="button" class="ok" id="ok">確認</button>
+  <p class="nt">「確認」を押すと、送信する内容のまとめが出ます。担当者から LINE でご連絡します。</p>
 </div>
 <script>
 (function(){
@@ -72,7 +73,7 @@ function paint(){
   var h="";files.forEach(function(f,i){h+='<div class="t"><img src="'+f.u+'" alt=""><button type="button" data-rm="'+i+'" aria-label="この写真を外す">×</button></div>'});
   $("ph").innerHTML=h;$("cnt").textContent=files.length?("写真 "+files.length+" 枚（20枚まで）"):"全体・近く・型番のシールなどの写真があると、お見積もりがスムーズです（20枚まで）。";
   $("addb").style.display=files.length>=MAX?"none":"";
-  var on=$("nm").value.trim()&&($("bd").value.trim());$("ok").className="ok"+(on?" on":"")}
+  var on=$("nm").value.trim()&&($("bd").value.trim()||files.length);$("ok").className="ok"+(on?" on":"")}
 $("addb").onclick=function(){$("fi").click()};
 $("fi").onchange=function(){var a=[].slice.call(this.files||[]);a.slice(0,MAX-files.length).forEach(function(f){files.push({f:f,u:URL.createObjectURL(f)})});this.value="";paint()};
 $("ph").onclick=function(e){var b=e.target.closest("[data-rm]");if(!b)return;var f=files.splice(+b.dataset.rm,1)[0];try{URL.revokeObjectURL(f.u)}catch(_){}paint()};
@@ -80,21 +81,35 @@ $("nm").oninput=$("bd").oninput=paint;
 function shrink(file){return new Promise(function(res,rej){var img=new Image();img.onload=function(){var M=1920,w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,M/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.82).split(",")[1])};img.onerror=rej;img.src=URL.createObjectURL(file)})}
 function call(fn,args){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"error");return j.result})}
 function ov(html){var o=$("ov");if(!o){o=document.createElement("div");o.id="ov";o.className="ov";document.body.appendChild(o)}o.innerHTML='<div class="b">'+html+'</div>';return o}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wants(){return[$("c0").checked?"写真だけで簡単見積もり":"",$("c1").checked?"下見に来てほしい":"",$("c2").checked?"ほかにも相談したいことがある":""].filter(Boolean)}
+/* 2026-12-21「確認」→ 送信する内容のまとめのページ（入力の画面は隠すだけ。「戻る」でそのまま直せる）。写真だけでも送れる */
 $("ok").onclick=function(){
   if(busy)return;var nm=$("nm").value.trim(),bd=$("bd").value.trim();
   if(!nm){$("nm").focus();alert("お名前を入れてください。");return}
-  if(!bd){$("bd").focus();alert("工事の内容を入れてください。");return}
-  busy=true;try{localStorage.setItem("ylsc-name",nm)}catch(e){}
+  if(!bd&&!files.length){$("bd").focus();alert("工事の内容を入れるか、写真を追加してください。");return}
+  var w=wants();
+  $("cf").innerHTML='<p class="cfh">送信する内容の確認</p>'
+    +'<div class="card"><p class="cfl">お名前</p><div class="cfv">'+esc(nm)+' 様</div></div>'
+    +'<div class="card"><p class="cfl">工事の内容</p><div class="cfv'+(bd?'':' no')+'">'+(bd?esc(bd):'（写真で確認）')+'</div></div>'
+    +'<div class="card"><p class="cfl">写真</p>'+(files.length?'<div class="ph">'+files.map(function(f){return '<div class="t"><img src="'+f.u+'" alt=""></div>'}).join("")+'</div><p class="cnt">'+files.length+' 枚</p>':'<div class="cfv no">なし</div>')+'</div>'
+    +(w.length?'<div class="card"><p class="cfl">ご希望</p><div class="cfv">'+esc(w.join("\n"))+'</div></div>':'')
+    +'<p class="cfq">この内容で送信しますか？</p><div class="btn2"><button type="button" id="cfno">戻る</button><button type="button" class="go" id="cfok">OK</button></div>';
+  $("main").hidden=true;$("cf").hidden=false;window.scrollTo(0,0);
+  $("cfno").onclick=function(){$("cf").hidden=true;$("main").hidden=false;window.scrollTo(0,0)};
+  $("cfok").onclick=function(){send(nm,bd)}};
+function send(nm,bd){
+  if(busy)return;busy=true;try{localStorage.setItem("ylsc-name",nm)}catch(e){}
   var ids=[],n=files.length,i=0;
   var show=function(){ov('<b style="font-size:18px">送信しています…</b><p>'+(n?("写真 "+i+" / "+n+" 枚"):"")+'</p><div class="bar"><i style="width:'+(n?Math.round(i/n*90):60)+'%"></i></div><p style="font-size:13px;color:#69736f">終わるまで、この画面のままお待ちください。</p>')};
   show();
   var next=function(){if(i>=n)return Promise.resolve();return shrink(files[i].f).then(function(b){return call("uploadPhoto",[b,"image/jpeg",{customer:nm,work:"かんたん見積もり"}])}).then(function(r){ids.push(r.id);i++;show();return next()})};
   next().then(function(){return call("custReq",[{name:nm,body:bd+($("c0").checked||$("c1").checked||$("c2").checked?"\n\n【ご希望】"+[$("c0").checked?"写真だけで簡単見積もり":"",$("c1").checked?"下見に来てほしい":"",$("c2").checked?"ほかにも相談したいことがある":""].filter(Boolean).join("・"):""),photos:ids}])}).then(function(r){try{if(r&&r.tk)localStorage.setItem("ylsc-tk",r.tk)}catch(e){}
-    var o=$("ov");if(o)o.remove();
+    var o=$("ov");if(o)o.remove();$("cf").hidden=true;$("main").hidden=false;
     var url="https://line.me/R/oaMessage/@365qfwrx/?"+encodeURIComponent("かんたん見積もり 受付番号 "+r.no);
     $("main").innerHTML='<div class="card done"><div class="ck">✓</div><h2>受け付けました</h2><div class="no">'+r.no+'</div><p>受付番号です。<br>下のボタンを押して、LINE のトークで<br>そのまま「送信」してください。</p><a class="lb" href="'+url+'">LINE で受付番号を送る</a><p style="font-size:13.5px;color:#69736f;margin-top:14px">内容を確認して、担当者から LINE でご連絡します。<br>ありがとうございました。</p></div>';
     window.scrollTo(0,0);busy=false
-  }).catch(function(e){busy=false;ov('<b style="font-size:18px">送信できませんでした</b><p>電波の良い所で、もう一度「OK」を押してください。</p><button type="button" class="ok on" id="ovx" style="margin-top:14px">閉じる</button>');$("ovx").onclick=function(){$("ov").remove()}})};
+  }).catch(function(e){busy=false;ov('<b style="font-size:18px">送信できませんでした</b><p>電波の良い所で、もう一度「OK」を押してください。</p><button type="button" class="ok on" id="ovx" style="margin-top:14px">閉じる</button>');$("ovx").onclick=function(){$("ov").remove()}})}
 paint();
 })();
 </script>
