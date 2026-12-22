@@ -67,13 +67,11 @@ body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu G
 <script>
 /* c＝[写真の id, 題, ビフォーがあれば1, 工事が終わった日（40日の間 NEW）, 1枚目の札（ビフォーと違う時だけ）] */
 var G=[
- {t:"ドア・建具",w:"ドア・建具の修理・交換",c:[["t15","ドアクローザーの交換",1,"2026-12-22"]]},
- {t:"車止め（バリカー）",w:"車止め（バリカー）の交換",c:[["t14","バリカー（ポール）の交換",1,"2026-12-22","古い物と新しい物"]]},
  {t:"トイレの交換",w:"トイレの交換",c:[["r13","トイレの交換",1,"2025-04-04"],["s14","タンクレストイレへの交換",1,"2024-03-08"],["p11","トイレの改修（壁紙・床・タンクレス）",1,"2025-12-09"]]},
  {t:"和式トイレを洋式に",w:"和式トイレを洋式に",c:[["p12","和式トイレを洋式に",1,"2023-04-28"],["s12","和式トイレを洋式に",1,"2023-09-30"],["s13","和式トイレを洋式に",1,"2024-10-17"]]},
  {t:"お風呂・システムバス",w:"浴室のリフォーム",c:[["p04","タイルのお風呂をシステムバスに",1,"2022-12-02"],["s10","タイルのお風呂をシステムバスに",1,"2023-01-25"],["p03","お風呂をシステムバスに",1,"2024-07-29"]]},
  {t:"浴槽・風呂釜",w:"浴槽・風呂釜の交換",c:[["r11","浴槽の交換",1,"2024-12-28"],["s09","浴槽の交換",1,"2022-08-10"]]},
- {t:"キッチン・流し台",w:"キッチンの交換",c:[["p22","システムキッチンの交換",1,"2026-12-01"],["r01","システムキッチンの取付",1,"2026-06-18"],["q01","流し台の交換",1,"2021-10-22"]]},
+ {t:"キッチン・流し台",w:"キッチンの交換",c:[["r01","システムキッチンの取付",1,"2026-06-18"],["q01","流し台の交換",1,"2021-10-22"]]},
  {t:"台所まわりの改修",w:"台所の改修",c:[["s01","台所まわりの改修・流し台の取付",1,"2023-11-22"],["s02","キッチンの入替え",0,"2022-12-07"]]},
  {t:"レンジフード",w:"レンジフードの交換",c:[["r07","レンジフードの交換",1,"2026-10-05"],["s03","レンジフードの交換",1,"2023-06-15"]]},
  {t:"ガスコンロ",w:"ガスコンロの交換",c:[["s05","ガスコンロの交換",1,"2023-05-26"]]},
@@ -109,7 +107,7 @@ var GI=0;function cur(){var h=location.hash.slice(1);if(!h)return null;if(/^\d+$
 function grid(){srt();$("g").innerHTML=G.map(function(x,i){var c=x.c[0];return '<a class="it" href="#'+encodeURIComponent(x.t)+'"><div class="im"><img loading="lazy" src="'+im(c,"after",640)+'" alt=""><span class="n">'+x.c.length+'件</span></div><b>'+esc(x.t)+nl(x)+'</b></a>'}).join("")}
 /* 2026-12-22：業務アプリで「載せる」にした工事（pubcase）を足す。前に読んだ分をすぐ出し、新しい分を読んで入れかえる */
 var G0=JSON.stringify(G),API="https://script.google.com/macros/s/AKfycbx8F7fUwGlku4gZgP2jjHjasKbTdhNsr_5Jgk9npK7BpPtPEkMxx-InSEhHoFK9vmE_/exec";
-function add(l){G=JSON.parse(G0);l.slice().reverse().forEach(function(d,i){if(!/^[\w-]{10,}$/.test(d.a)||(d.b&&!/^[\w-]{10,}$/.test(d.b)))return;var c=["n"+i,d.t,d.b?1:0,d.d,"",{b:d.b,a:d.a}],x=G.filter(function(y){return y.t===d.g})[0];if(x)x.c.unshift(c);else G.unshift({t:d.g,w:d.g==="そのほかの工事"?d.t:d.g,c:[c]})});grid()}
+function add(l){G=JSON.parse(G0);l.slice().reverse().forEach(function(d,i){if(!/^[\w-]{10,}$/.test(d.a)||(d.b&&!/^[\w-]{10,}$/.test(d.b)))return;var c=["n"+i,d.t,d.b?1:0,d.d,d.l||"",{b:d.b,a:d.a}],x=G.filter(function(y){return y.t===d.g})[0];if(x)x.c.unshift(c);else G.unshift({t:d.g,w:d.g==="そのほかの工事"?d.t:d.g,c:[c]})});grid()}
 var CK="ylsc-cases",C0="";try{C0=localStorage.getItem(CK)||""}catch(e){}
 grid();try{if(C0)add(JSON.parse(C0))}catch(e){}
 fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:"caseList",args:[]})}).then(function(r){return r.json()}).then(function(r){if(!r.ok||!Array.isArray(r.result))return;var s=JSON.stringify(r.result);if(s===C0)return;try{localStorage.setItem(CK,s)}catch(e){}if(!C0&&!r.result.length)return;add(r.result);if(!zOn&&location.hash)show(1)}).catch(function(){});
