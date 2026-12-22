@@ -34,8 +34,25 @@ body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu G
 .ba figure.a figcaption{background:#e0752b}
 .go{display:block;width:100%;text-align:center;text-decoration:none;font-size:18px;font-weight:800;color:#fff;background:#06c755;border-radius:14px;padding:16px 10px;margin:6px 0 10px;box-shadow:0 4px 12px rgba(6,199,85,.25)}
 .go small{display:block;font-size:12.5px;font-weight:600;opacity:.92;margin-top:3px}
-.zm{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:9}
-.zm.on{display:flex}.zm img{max-width:100%;max-height:100%}
+.ba img{cursor:pointer}
+/* 2026-12-22：大きく見る画面。左右にスライド（scroll-snap）、写真ごとに ビフォー／アフター の札、右上に閉じるボタン */
+.zm{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;z-index:9;flex-direction:column}
+.zm.on{display:flex}
+.zt{flex:none;display:flex;align-items:center;gap:10px;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 8px}
+.zt b{flex:1;min-width:0;font-size:15px;line-height:1.35}
+.zt span{flex:none;font-size:13px;opacity:.85}
+.zx{flex:none;font:inherit;font-size:15px;font-weight:800;color:#1d2321;background:#fff;border:0;border-radius:22px;padding:9px 16px;cursor:pointer}
+.zs{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.zs::-webkit-scrollbar{display:none}
+.zp{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;position:relative;padding:0 4px}
+.zp{min-width:0;overflow:hidden}.zp div{position:relative;flex:none}
+.zp img{display:block;max-width:var(--zw,calc(100vw - 8px));max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);border-radius:6px}
+.zp i{position:absolute;left:8px;top:8px;font-style:normal;font-size:16px;font-weight:800;color:#fff;border-radius:8px;padding:4px 12px;background:#7b8590;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.zp.a i{background:#e0752b}
+.zb{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+.zb button{font:inherit;font-size:20px;font-weight:800;color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:50%;width:46px;height:46px;cursor:pointer}
+.zb button:disabled{opacity:.25}
+.zb small{color:#fff;font-size:12.5px;opacity:.8}
 </style><style>.hd{padding:calc(12px + env(safe-area-inset-top)) 16px 13px}.hd small{font-size:11px}.hd h1{font-size:20px;margin:3px 0 3px}.hd p{font-size:12.5px}.it b{font-size:13.5px;padding:6px 9px 8px}.it .n{font-size:10.5px}.dt h2{font-size:18px;margin:2px 2px 10px}.case{padding:10px;border-radius:14px;margin:0 0 10px}.case h3{font-size:14px;margin:0 0 8px}.go{font-size:15.5px;padding:12px 10px;border-radius:12px}.go small{font-size:11px}.back{font-size:14px}.lnk{font-size:13.5px}.note{font-size:12px}</style></head><body>
 <div class="hd"><small>(株)吉川ライフサポート設備</small><h1>工事した例</h1><p>工事前と工事後の写真です。気になる工事を押してください。</p></div>
 <div class="wrap">
@@ -46,7 +63,7 @@ body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu G
  </div>
  <div class="dt" id="dt"></div>
 </div>
-<div class="zm" id="zm"><img id="zi" alt=""></div>
+<div class="zm" id="zm"><div class="zt"><b id="zn"></b><span id="zc"></span><button type="button" class="zx" id="zx">✕ 閉じる</button></div><div class="zs" id="zs"></div><div class="zb"><button type="button" id="zl" aria-label="前の写真">‹</button><small>左右にスライドできます</small><button type="button" id="zr" aria-label="次の写真">›</button></div></div>
 <script>
 var G=[
  {t:"トイレの交換",w:"トイレの交換",c:[["r13","トイレの交換",1],["s14","タンクレストイレへの交換",1],["p11","トイレの改修（壁紙・床・タンクレス）",1]]},
@@ -83,10 +100,24 @@ function show(){var h=location.hash.slice(1),x=G[+h];
  var u="mitsumori.html?w="+encodeURIComponent(x.w);
  $("dt").innerHTML='<button class="back" onclick="history.back()">‹ 工事した例の一覧</button><h2>'+esc(x.t)+'</h2>'+
   '<a class="go" href="'+u+'">この工事の見積もりを相談する<small>写真を送るだけで、かんたんにお見積もり</small></a>'+
-  x.c.map(function(c){return '<div class="case"><h3>'+esc(c[1])+'</h3><div class="ba'+(c[2]?'':' one')+'">'+(c[2]?'<figure><img src="'+P+c[0]+'_before.jpg" alt=""><figcaption>工事前</figcaption></figure>':'')+'<figure class="a"><img src="'+P+c[0]+'_after.jpg" alt=""><figcaption>工事後</figcaption></figure></div></div>'}).join("")+
+  x.c.map(function(c){return '<div class="case"><h3>'+esc(c[1])+'</h3><div class="ba'+(c[2]?'':' one')+'">'+(c[2]?'<figure><img loading="lazy" data-z="'+c[0]+'_before" src="'+P+c[0]+'_before.jpg" alt="ビフォー"><figcaption>ビフォー</figcaption></figure>':'')+'<figure class="a"><img loading="lazy" data-z="'+c[0]+'_after" src="'+P+c[0]+'_after.jpg" alt="アフター"><figcaption>アフター</figcaption></figure></div></div>'}).join("")+
   '<a class="go" href="'+u+'">この工事の見積もりを相談する<small>写真を送るだけで、かんたんにお見積もり</small></a>';
  scrollTo(0,0)}
 addEventListener("hashchange",show);show();
-document.addEventListener("click",function(e){var t=e.target;if(t.tagName==="IMG"&&t.closest(".ba")){$("zi").src=t.src;$("zm").className="zm on"}else if(t.closest("#zm"))$("zm").className="zm"});
+/* 大きく見る：その種類の写真を全部（ビフォー→アフターの順）横に並べ、押した写真から始める。閉じるのは「✕ 閉じる」（と Esc・戻る） */
+var Z=[],zOn=false;
+function zIdx(){var s=$("zs");return Math.max(0,Math.min(Z.length-1,Math.round(s.scrollLeft/(s.clientWidth||1))))}
+function zUp(){var i=zIdx(),z=Z[i];if(!z)return;$("zn").textContent=z.t;$("zc").textContent=(i+1)+" / "+Z.length;$("zl").disabled=i<=0;$("zr").disabled=i>=Z.length-1}
+function zGo(i,sm){var s=$("zs");s.style.setProperty("--zw",Math.max(100,s.clientWidth-8)+"px");s.scrollTo({left:i*s.clientWidth,behavior:sm?"smooth":"auto"})}
+function zOpen(key){var x=G[+location.hash.slice(1)];if(!x)return;Z=[];x.c.forEach(function(c){if(c[2])Z.push({k:c[0]+"_before",t:c[1],a:0});Z.push({k:c[0]+"_after",t:c[1],a:1})});
+ $("zs").innerHTML=Z.map(function(z){return '<div class="zp'+(z.a?' a':'')+'"><div><img src="'+P+z.k+'.jpg" alt=""><i>'+(z.a?'アフター':'ビフォー')+'</i></div></div>'}).join("");
+ $("zm").className="zm on";zOn=true;document.body.style.overflow="hidden";var i=0;Z.forEach(function(z,k){if(z.k===key)i=k});zGo(i);zUp();setTimeout(function(){if(zOn){zGo(i);zUp()}},80);try{history.pushState({z:1},"")}catch(_){}}
+function zClose(pop){if(!zOn)return;zOn=false;$("zm").className="zm";$("zs").innerHTML="";document.body.style.overflow="";if(!pop){try{history.back()}catch(_){}}}
+$("zs").addEventListener("scroll",function(){zUp()},{passive:true});
+$("zx").onclick=function(){zClose()};$("zl").onclick=function(){zGo(zIdx()-1,1)};$("zr").onclick=function(){zGo(zIdx()+1,1)};
+addEventListener("popstate",function(){if(zOn)zClose(1)});
+addEventListener("keydown",function(e){if(!zOn)return;if(e.key==="Escape")zClose();if(e.key==="ArrowLeft")zGo(zIdx()-1,1);if(e.key==="ArrowRight")zGo(zIdx()+1,1)});
+addEventListener("resize",function(){if(zOn){var i=zIdx();zGo(i)}});
+document.addEventListener("click",function(e){var t=e.target;if(t.tagName==="IMG"&&t.closest(".ba")&&t.dataset.z)zOpen(t.dataset.z)});
 </script>
 </body></html>
