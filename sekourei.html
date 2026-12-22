@@ -116,7 +116,6 @@ function show(keep){var x=cur();
  $("ls").className="ls off";$("dt").className="dt on";
  var u="mitsumori.html?w="+encodeURIComponent(x.w);
  $("dt").innerHTML='<button class="back" onclick="history.back()">‹ 工事した例の一覧</button><h2>'+esc(x.t)+'</h2>'+
-  '<a class="go" href="'+u+'">この工事の見積もりを相談する<small>写真を送るだけで、かんたんにお見積もり</small></a>'+
   x.c.map(function(c){return '<div class="case"><h3>'+esc(c[1])+nw(c)+mh(c)+'</h3><div class="ba'+(c[2]?'':' one')+'">'+(c[2]?'<figure><img loading="lazy" data-z="'+c[0]+'_before" src="'+im(c,"before")+'" alt="'+esc(c[4]||"ビフォー")+'"><figcaption>'+esc(c[4]||"ビフォー")+'</figcaption></figure>':'')+'<figure class="a"><img loading="lazy" data-z="'+c[0]+'_after" src="'+im(c,"after")+'" alt="アフター"><figcaption>アフター</figcaption></figure></div></div>'}).join("")+
   '<a class="go" href="'+u+'">この工事の見積もりを相談する<small>写真を送るだけで、かんたんにお見積もり</small></a>';
  if(keep!==1)scrollTo(0,0)}
