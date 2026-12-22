@@ -53,7 +53,7 @@ body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu G
 .zb button{font:inherit;font-size:20px;font-weight:800;color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:50%;width:46px;height:46px;cursor:pointer}
 .zb button:disabled{opacity:.25}
 .zb small{color:#fff;font-size:12.5px;opacity:.8}
-</style><style>.hd{padding:calc(12px + env(safe-area-inset-top)) 16px 13px}.hd small{font-size:11px}.hd h1{font-size:20px;margin:3px 0 3px}.hd p{font-size:12.5px}.it b{font-size:13.5px;padding:6px 9px 8px}.it .n{font-size:10.5px}.dt h2{font-size:18px;margin:2px 2px 10px}.case{padding:10px;border-radius:14px;margin:0 0 10px}.case h3{font-size:14px;margin:0 0 8px}.go{font-size:15.5px;padding:12px 10px;border-radius:12px}.go small{font-size:11px}.back{font-size:14px}.lnk{font-size:13.5px}.note{font-size:12px}</style></head><body>
+</style><style>.hd{padding:calc(12px + env(safe-area-inset-top)) 16px 13px}.hd small{font-size:11px}.hd h1{font-size:20px;margin:3px 0 3px}.hd p{font-size:12.5px}.it b{font-size:13.5px;padding:6px 9px 8px}.it .n{font-size:10.5px}.dt h2{font-size:18px;margin:2px 2px 10px}.case{padding:10px;border-radius:14px;margin:0 0 10px}.case h3{font-size:14px;margin:0 0 8px}.go{font-size:15.5px;padding:12px 10px;border-radius:12px}.go small{font-size:11px}.back{font-size:14px}.lnk{font-size:13.5px}.note{font-size:12px}.nw{display:inline-block;margin-left:6px;font-style:normal;font-size:13.5px;font-weight:700;letter-spacing:.02em;color:#e53935;line-height:1;animation:nwBl 3s infinite}@keyframes nwBl{0%,15%,100%{opacity:1}5.33%{opacity:.15}}</style></head><body>
 <div class="hd"><small>(株)吉川ライフサポート設備</small><h1>工事した例</h1><p>工事前と工事後の写真です。気になる工事を押してください。</p></div>
 <div class="wrap">
  <div class="ls" id="ls"><div class="grid" id="g"></div>
@@ -65,12 +65,14 @@ body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu G
 </div>
 <div class="zm" id="zm"><div class="zt"><b id="zn"></b><span id="zc"></span><button type="button" class="zx" id="zx">✕ 閉じる</button></div><div class="zs" id="zs"></div><div class="zb"><button type="button" id="zl" aria-label="前の写真">‹</button><small>左右にスライドできます</small><button type="button" id="zr" aria-label="次の写真">›</button></div></div>
 <script>
+/* c＝[写真の id, 題, ビフォーがあれば1, 工事が終わった日（1か月の間 NEW）, 1枚目の札（ビフォーと違う時だけ）] */
 var G=[
+ {t:"車止め（バリカー）",w:"車止め（バリカー）の交換",c:[["t14","バリカー（ポール）の交換",1,"2026-12-22","古い物と新しい物"]]},
  {t:"トイレの交換",w:"トイレの交換",c:[["r13","トイレの交換",1],["s14","タンクレストイレへの交換",1],["p11","トイレの改修（壁紙・床・タンクレス）",1]]},
  {t:"和式トイレを洋式に",w:"和式トイレを洋式に",c:[["p12","和式トイレを洋式に",1],["s12","和式トイレを洋式に",1],["s13","和式トイレを洋式に",1]]},
  {t:"お風呂・システムバス",w:"浴室のリフォーム",c:[["p04","タイルのお風呂をシステムバスに",1],["s10","タイルのお風呂をシステムバスに",1],["p03","お風呂をシステムバスに",1]]},
  {t:"浴槽・風呂釜",w:"浴槽・風呂釜の交換",c:[["r11","浴槽の交換",1],["s09","浴槽の交換",1]]},
- {t:"キッチン・流し台",w:"キッチンの交換",c:[["r01","システムキッチンの取付",1],["p22","システムキッチンの交換",1],["q01","流し台の交換",1]]},
+ {t:"キッチン・流し台",w:"キッチンの交換",c:[["p22","システムキッチンの交換",1,"2026-12-01"],["r01","システムキッチンの取付",1],["q01","流し台の交換",1]]},
  {t:"台所まわりの改修",w:"台所の改修",c:[["s01","台所まわりの改修・流し台の取付",1],["s02","キッチンの入替え",0]]},
  {t:"レンジフード",w:"レンジフードの交換",c:[["r07","レンジフードの交換",1],["s03","レンジフードの交換",1]]},
  {t:"ガスコンロ",w:"ガスコンロの交換",c:[["s05","ガスコンロの交換",1]]},
@@ -93,15 +95,16 @@ var G=[
  {t:"ガスファンヒーター",w:"ガスファンヒーターの設置",c:[["p21","ガスファンヒーターの設置",0]]}
 ];
 var $=function(i){return document.getElementById(i)},P="hp/";
+function nw(c){if(!c[3])return "";var a=c[3].split("-"),d=(Date.now()-new Date(+a[0],a[1]-1,+a[2]).getTime())/864e5;return d>=0&&d<31?'<em class="nw">NEW</em>':""}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-$("g").innerHTML=G.map(function(x,i){var c=x.c[0];return '<a class="it" href="#'+i+'"><div class="im"><img loading="lazy" src="'+P+c[0]+'_after.jpg" alt=""><span class="n">'+x.c.length+'件</span></div><b>'+esc(x.t)+'</b></a>'}).join("");
+$("g").innerHTML=G.map(function(x,i){var c=x.c[0];return '<a class="it" href="#'+i+'"><div class="im"><img loading="lazy" src="'+P+c[0]+'_after.jpg" alt=""><span class="n">'+x.c.length+'件</span></div><b>'+esc(x.t)+(x.c.some(nw)?'<em class="nw">NEW</em>':'')+'</b></a>'}).join("");
 function show(){var h=location.hash.slice(1),x=G[+h];
  if(h===""||!x){$("dt").className="dt";$("ls").className="ls";return}
  $("ls").className="ls off";$("dt").className="dt on";
  var u="mitsumori.html?w="+encodeURIComponent(x.w);
  $("dt").innerHTML='<button class="back" onclick="history.back()">‹ 工事した例の一覧</button><h2>'+esc(x.t)+'</h2>'+
   '<a class="go" href="'+u+'">この工事の見積もりを相談する<small>写真を送るだけで、かんたんにお見積もり</small></a>'+
-  x.c.map(function(c){return '<div class="case"><h3>'+esc(c[1])+'</h3><div class="ba'+(c[2]?'':' one')+'">'+(c[2]?'<figure><img loading="lazy" data-z="'+c[0]+'_before" src="'+P+c[0]+'_before.jpg" alt="ビフォー"><figcaption>ビフォー</figcaption></figure>':'')+'<figure class="a"><img loading="lazy" data-z="'+c[0]+'_after" src="'+P+c[0]+'_after.jpg" alt="アフター"><figcaption>アフター</figcaption></figure></div></div>'}).join("")+
+  x.c.map(function(c){return '<div class="case"><h3>'+esc(c[1])+nw(c)+'</h3><div class="ba'+(c[2]?'':' one')+'">'+(c[2]?'<figure><img loading="lazy" data-z="'+c[0]+'_before" src="'+P+c[0]+'_before.jpg" alt="'+esc(c[4]||"ビフォー")+'"><figcaption>'+esc(c[4]||"ビフォー")+'</figcaption></figure>':'')+'<figure class="a"><img loading="lazy" data-z="'+c[0]+'_after" src="'+P+c[0]+'_after.jpg" alt="アフター"><figcaption>アフター</figcaption></figure></div></div>'}).join("")+
   '<a class="go" href="'+u+'">この工事の見積もりを相談する<small>写真を送るだけで、かんたんにお見積もり</small></a>';
  scrollTo(0,0)}
 addEventListener("hashchange",show);show();
@@ -110,8 +113,8 @@ var Z=[],zOn=false;
 function zIdx(){var s=$("zs");return Math.max(0,Math.min(Z.length-1,Math.round(s.scrollLeft/(s.clientWidth||1))))}
 function zUp(){var i=zIdx(),z=Z[i];if(!z)return;$("zn").textContent=z.t;$("zc").textContent=(i+1)+" / "+Z.length;$("zl").disabled=i<=0;$("zr").disabled=i>=Z.length-1}
 function zGo(i,sm){var s=$("zs");s.style.setProperty("--zw",Math.max(100,s.clientWidth-8)+"px");s.scrollTo({left:i*s.clientWidth,behavior:sm?"smooth":"auto"})}
-function zOpen(key){var x=G[+location.hash.slice(1)];if(!x)return;Z=[];x.c.forEach(function(c){if(c[2])Z.push({k:c[0]+"_before",t:c[1],a:0});Z.push({k:c[0]+"_after",t:c[1],a:1})});
- $("zs").innerHTML=Z.map(function(z){return '<div class="zp'+(z.a?' a':'')+'"><div><img src="'+P+z.k+'.jpg" alt=""><i>'+(z.a?'アフター':'ビフォー')+'</i></div></div>'}).join("");
+function zOpen(key){var x=G[+location.hash.slice(1)];if(!x)return;Z=[];x.c.forEach(function(c){if(c[2])Z.push({k:c[0]+"_before",t:c[1],a:0,l:c[4]});Z.push({k:c[0]+"_after",t:c[1],a:1})});
+ $("zs").innerHTML=Z.map(function(z){return '<div class="zp'+(z.a?' a':'')+'"><div><img src="'+P+z.k+'.jpg" alt=""><i>'+(z.a?'アフター':esc(z.l||'ビフォー'))+'</i></div></div>'}).join("");
  $("zm").className="zm on";zOn=true;document.body.style.overflow="hidden";var i=0;Z.forEach(function(z,k){if(z.k===key)i=k});zGo(i);zUp();setTimeout(function(){if(zOn){zGo(i);zUp()}},80);try{history.pushState({z:1},"")}catch(_){}}
 function zClose(pop){if(!zOn)return;zOn=false;$("zm").className="zm";$("zs").innerHTML="";document.body.style.overflow="";if(!pop){try{history.back()}catch(_){}}}
 $("zs").addEventListener("scroll",function(){zUp()},{passive:true});
