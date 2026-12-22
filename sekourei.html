@@ -53,7 +53,7 @@ body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu G
 .zb button{font:inherit;font-size:20px;font-weight:800;color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:50%;width:46px;height:46px;cursor:pointer}
 .zb button:disabled{opacity:.25}
 .zb small{color:#fff;font-size:12.5px;opacity:.8}
-</style><style>.hd{padding:calc(12px + env(safe-area-inset-top)) 16px 13px}.hd small{font-size:11px}.hd h1{font-size:20px;margin:3px 0 3px}.hd p{font-size:12.5px}.it b{font-size:13.5px;padding:6px 9px 8px}.it .n{font-size:10.5px}.dt h2{font-size:18px;margin:2px 2px 10px}.case{padding:10px;border-radius:14px;margin:0 0 10px}.case h3{font-size:14px;margin:0 0 8px}.go{font-size:15.5px;padding:12px 10px;border-radius:12px}.go small{font-size:11px}.back{font-size:14px}.lnk{font-size:13.5px}.note{font-size:12px}.nw{display:inline-block;margin-left:6px;font-style:normal;font-size:13.5px;font-weight:700;letter-spacing:.02em;color:#e53935;line-height:1;animation:nwBl 3s infinite}@keyframes nwBl{0%,15%,100%{opacity:1}5.33%{opacity:.15}}</style></head><body>
+</style><style>.hd{padding:calc(12px + env(safe-area-inset-top)) 16px 13px}.hd small{font-size:11px}.hd h1{font-size:20px;margin:3px 0 3px}.hd p{font-size:12.5px}.it b{font-size:13.5px;padding:6px 9px 8px}.it .n{font-size:10.5px}.dt h2{font-size:18px;margin:2px 2px 10px}.case{padding:10px;border-radius:14px;margin:0 0 10px}.case h3{font-size:14px;margin:0 0 8px}.go{font-size:15.5px;padding:12px 10px;border-radius:12px}.go small{font-size:11px}.back{font-size:14px}.lnk{font-size:13.5px}.note{font-size:12px}.case .mo{display:block;font-size:12.5px;font-weight:500;color:#69736f;margin-top:2px}.nw{display:inline-block;margin-left:6px;font-style:normal;font-size:13.5px;font-weight:700;letter-spacing:.02em;color:#e53935;line-height:1;animation:nwBl 3s infinite}@keyframes nwBl{0%,15%,100%{opacity:1}5.33%{opacity:.15}}</style></head><body>
 <div class="hd"><small>(株)吉川ライフサポート設備</small><h1>工事した例</h1><p>工事前と工事後の写真です。気になる工事を押してください。</p></div>
 <div class="wrap">
  <div class="ls" id="ls"><div class="grid" id="g"></div>
@@ -67,54 +67,67 @@ body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu G
 <script>
 /* c＝[写真の id, 題, ビフォーがあれば1, 工事が終わった日（1か月の間 NEW）, 1枚目の札（ビフォーと違う時だけ）] */
 var G=[
+ {t:"ドア・建具",w:"ドア・建具の修理・交換",c:[["t15","ドアクローザーの交換",1,"2026-12-22"]]},
  {t:"車止め（バリカー）",w:"車止め（バリカー）の交換",c:[["t14","バリカー（ポール）の交換",1,"2026-12-22","古い物と新しい物"]]},
- {t:"トイレの交換",w:"トイレの交換",c:[["r13","トイレの交換",1],["s14","タンクレストイレへの交換",1],["p11","トイレの改修（壁紙・床・タンクレス）",1]]},
- {t:"和式トイレを洋式に",w:"和式トイレを洋式に",c:[["p12","和式トイレを洋式に",1],["s12","和式トイレを洋式に",1],["s13","和式トイレを洋式に",1]]},
- {t:"お風呂・システムバス",w:"浴室のリフォーム",c:[["p04","タイルのお風呂をシステムバスに",1],["s10","タイルのお風呂をシステムバスに",1],["p03","お風呂をシステムバスに",1]]},
- {t:"浴槽・風呂釜",w:"浴槽・風呂釜の交換",c:[["r11","浴槽の交換",1],["s09","浴槽の交換",1]]},
- {t:"キッチン・流し台",w:"キッチンの交換",c:[["p22","システムキッチンの交換",1,"2026-12-01"],["r01","システムキッチンの取付",1],["q01","流し台の交換",1]]},
- {t:"台所まわりの改修",w:"台所の改修",c:[["s01","台所まわりの改修・流し台の取付",1],["s02","キッチンの入替え",0]]},
- {t:"レンジフード",w:"レンジフードの交換",c:[["r07","レンジフードの交換",1],["s03","レンジフードの交換",1]]},
- {t:"ガスコンロ",w:"ガスコンロの交換",c:[["s05","ガスコンロの交換",1]]},
- {t:"水栓（蛇口）",w:"水栓の交換",c:[["s08","キッチンの水栓の交換",1]]},
- {t:"洗面化粧台",w:"洗面化粧台の交換",c:[["p08","洗面化粧台の取付",1],["s15","洗面化粧台の交換",1],["s17","洗面化粧台の交換",1]]},
- {t:"エコキュート",w:"エコキュートの交換",c:[["p14","エコキュートの交換",1],["q04","エコキュートの交換",1],["s18","電気温水器をエコキュートに",1]]},
- {t:"ガス給湯器",w:"ガス給湯器の交換",c:[["s21","ガス給湯器の交換",1],["s22","灯油ボイラーをガス給湯器に",1],["p17","ガス給湯器の新設",1]]},
- {t:"灯油ボイラー",w:"灯油ボイラーの交換",c:[["q06","灯油ボイラーの交換",1],["p19","灯油ボイラーの交換",1],["p20","灯油ボイラーの交換",1]]},
- {t:"エアコン",w:"エアコンの交換",c:[["s24","天井カセット形エアコンの交換",1]]},
- {t:"分電盤・照明",w:"電気工事（分電盤・照明）",c:[["s25","分電盤の交換",1],["s26","玄関の外灯の交換",1]]},
- {t:"壁・内装",w:"内装の工事",c:[["s27","板張りの壁をクロス張りに",1],["s28","廊下の内装の改修",1]]},
- {t:"補修・修理",w:"補修・修理",c:[["t01","ドアの補修",1],["t03","コンクリートの部分補修",1],["t05","敷居の補修",1],["t08","天井ボードの張替え",1],["t10","ひび割れた壁の補修",1],["t11","ベランダ仕切り板の補修",1],["t12","外壁汚れ（白華）の清掃",1]]},
- {t:"床の張替え",w:"床の張替え",c:[["p26","床の張替え（フローリング）",1],["p07","台所の床の張替え",1]]},
- {t:"襖の張替え",w:"襖の張替え",c:[["s30","襖の張替え",1]]},
- {t:"手すりの取付",w:"手すりの取付",c:[["r04","階段の手すり",1],["s32","お風呂の手すり",1],["r06","玄関スロープの手すり",1]]},
- {t:"窓・窓まわり",w:"窓の工事",c:[["q07","お風呂の窓をガラリ窓から引違い窓に",1],["s33","窓の上の板金工事",1]]},
- {t:"屋根・テラス屋根",w:"屋根・テラス屋根の工事",c:[["p09","テラス屋根（波板）の張替え",1],["s34","波板屋根の張替え",1]]},
- {t:"ブロック塀・フェンス",w:"ブロック塀・フェンスの工事",c:[["p01","ブロック塀をフェンスに",1],["s36","ブロック塀の上にフェンス",1],["p02","曲がったフェンスの修理",1]]},
- {t:"土間コンクリート",w:"土間コンクリート",c:[["s39","土間コンクリート打ち",1],["s40","土間コンクリート打ち",1],["s41","下水道の接続と土間の復旧",1]]},
- {t:"ガスファンヒーター",w:"ガスファンヒーターの設置",c:[["p21","ガスファンヒーターの設置",0]]}
+ {t:"トイレの交換",w:"トイレの交換",c:[["r13","トイレの交換",1,"2025-04-04"],["s14","タンクレストイレへの交換",1,"2024-03-08"],["p11","トイレの改修（壁紙・床・タンクレス）",1,"2025-12-09"]]},
+ {t:"和式トイレを洋式に",w:"和式トイレを洋式に",c:[["p12","和式トイレを洋式に",1,"2023-04-28"],["s12","和式トイレを洋式に",1,"2023-09-30"],["s13","和式トイレを洋式に",1,"2024-10-17"]]},
+ {t:"お風呂・システムバス",w:"浴室のリフォーム",c:[["p04","タイルのお風呂をシステムバスに",1,"2022-12-02"],["s10","タイルのお風呂をシステムバスに",1,"2023-01-25"],["p03","お風呂をシステムバスに",1,"2024-07-29"]]},
+ {t:"浴槽・風呂釜",w:"浴槽・風呂釜の交換",c:[["r11","浴槽の交換",1,"2024-12-28"],["s09","浴槽の交換",1,"2022-08-10"]]},
+ {t:"キッチン・流し台",w:"キッチンの交換",c:[["p22","システムキッチンの交換",1,"2026-12-01"],["r01","システムキッチンの取付",1,"2026-06-18"],["q01","流し台の交換",1,"2021-10-22"]]},
+ {t:"台所まわりの改修",w:"台所の改修",c:[["s01","台所まわりの改修・流し台の取付",1,"2023-11-22"],["s02","キッチンの入替え",0,"2022-12-07"]]},
+ {t:"レンジフード",w:"レンジフードの交換",c:[["r07","レンジフードの交換",1,"2026-10-05"],["s03","レンジフードの交換",1,"2023-06-15"]]},
+ {t:"ガスコンロ",w:"ガスコンロの交換",c:[["s05","ガスコンロの交換",1,"2023-05-26"]]},
+ {t:"水栓（蛇口）",w:"水栓の交換",c:[["s08","キッチンの水栓の交換",1,"2024-11-09"]]},
+ {t:"洗面化粧台",w:"洗面化粧台の交換",c:[["p08","洗面化粧台の取付",1,"2023-07-22"],["s15","洗面化粧台の交換",1,"2022-04-05"],["s17","洗面化粧台の交換",1,"2022-08-19"]]},
+ {t:"エコキュート",w:"エコキュートの交換",c:[["p14","エコキュートの交換",1,"2024-09-17"],["q04","エコキュートの交換",1,"2026-03-06"],["s18","電気温水器をエコキュートに",1,"2026-07-28"]]},
+ {t:"ガス給湯器",w:"ガス給湯器の交換",c:[["s21","ガス給湯器の交換",1,"2026-06-12"],["s22","灯油ボイラーをガス給湯器に",1,"2023-10-28"],["p17","ガス給湯器の新設",1,"2023-12-18"]]},
+ {t:"灯油ボイラー",w:"灯油ボイラーの交換",c:[["q06","灯油ボイラーの交換",1,"2022-01-13"],["p19","灯油ボイラーの交換",1,"2023-06-16"],["p20","灯油ボイラーの交換",1,"2024-12-27"]]},
+ {t:"エアコン",w:"エアコンの交換",c:[["s24","天井カセット形エアコンの交換",1,"2022-08-31"]]},
+ {t:"分電盤・照明",w:"電気工事（分電盤・照明）",c:[["s25","分電盤の交換",1,"2025-07-23"],["s26","玄関の外灯の交換",1,"2025-12-23"]]},
+ {t:"壁・内装",w:"内装の工事",c:[["s27","板張りの壁をクロス張りに",1,"2025-02-25"],["s28","廊下の内装の改修",1,"2022-04-02"]]},
+ {t:"補修・修理",w:"補修・修理",c:[["t01","ドアの補修",1,"2026-09-29"],["t03","コンクリートの部分補修",1,"2024-05-25"],["t05","敷居の補修",1,"2025-11-04"],["t08","天井ボードの張替え",1,"2024-08-29"],["t10","ひび割れた壁の補修",1,"2021-10-08"],["t11","ベランダ仕切り板の補修",1,"2022-03-29"],["t12","外壁汚れ（白華）の清掃",1,"2025-07-02"]]},
+ {t:"床の張替え",w:"床の張替え",c:[["p26","床の張替え（フローリング）",1,"2023-10-24"],["p07","台所の床の張替え",1,"2024-10-09"]]},
+ {t:"襖の張替え",w:"襖の張替え",c:[["s30","襖の張替え",1,"2023-11-20"]]},
+ {t:"手すりの取付",w:"手すりの取付",c:[["r04","階段の手すり",1,"2025-12-05"],["s32","お風呂の手すり",1,"2026-11-04"],["r06","玄関スロープの手すり",1,"2026-02-13"]]},
+ {t:"窓・窓まわり",w:"窓の工事",c:[["q07","お風呂の窓をガラリ窓から引違い窓に",1,"2023-06-10"],["s33","窓の上の板金工事",1,"2024-02-20"]]},
+ {t:"屋根・テラス屋根",w:"屋根・テラス屋根の工事",c:[["p09","テラス屋根（波板）の張替え",1,"2022-10-14"],["s34","波板屋根の張替え",1,"2022-10-24"]]},
+ {t:"ブロック塀・フェンス",w:"ブロック塀・フェンスの工事",c:[["p01","ブロック塀をフェンスに",1,"2022-10-29"],["s36","ブロック塀の上にフェンス",1,"2022-12-29"],["p02","曲がったフェンスの修理",1,"2023-12-12"]]},
+ {t:"土間コンクリート",w:"土間コンクリート",c:[["s39","土間コンクリート打ち",1,"2022-01-27"],["s40","土間コンクリート打ち",1,"2024-03-01"],["s41","下水道の接続と土間の復旧",1,"2025-09-19"]]},
+ {t:"ガスファンヒーター",w:"ガスファンヒーターの設置",c:[["p21","ガスファンヒーターの設置",0,"2026-11-09"]]}
 ];
 var $=function(i){return document.getElementById(i)},P="hp/";
 function nw(c){if(!c[3])return "";var a=c[3].split("-"),d=(Date.now()-new Date(+a[0],a[1]-1,+a[2]).getTime())/864e5;return d>=0&&d<31?'<em class="nw">NEW</em>':""}
+/* 2年以内の工事は「2026年12月」と月を出す */
+function mo(c){if(!c[3])return "";var a=c[3].split("-"),n=new Date(),d=new Date(+a[0],a[1]-1,+a[2]);return d>=new Date(n.getFullYear()-2,n.getMonth(),n.getDate())?+a[0]+"年"+ +a[1]+"月":""}
+function mh(c){var m=mo(c);return m?'<span class="mo">'+m+'</span>':""}
+function srt(){G.forEach(function(x){x.c.sort(function(a,b){return (a[3]||"")<(b[3]||"")?1:(a[3]||"")>(b[3]||"")?-1:0})})}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-$("g").innerHTML=G.map(function(x,i){var c=x.c[0];return '<a class="it" href="#'+i+'"><div class="im"><img loading="lazy" src="'+P+c[0]+'_after.jpg" alt=""><span class="n">'+x.c.length+'件</span></div><b>'+esc(x.t)+(x.c.some(nw)?'<em class="nw">NEW</em>':'')+'</b></a>'}).join("");
-function show(){var h=location.hash.slice(1),x=G[+h];
- if(h===""||!x){$("dt").className="dt";$("ls").className="ls";return}
+function im(c,k,w){return c[5]?"https://lh3.googleusercontent.com/d/"+(k==="before"?c[5].b:c[5].a)+"=w"+(w||1280):P+c[0]+"_"+k+".jpg"}
+var GI=0;function cur(){var h=location.hash.slice(1);if(!h)return null;if(/^\d+$/.test(h))return G[+h]||null;try{h=decodeURIComponent(h)}catch(e){}return G.filter(function(x){return x.t===h})[0]||null}
+function grid(){srt();$("g").innerHTML=G.map(function(x,i){var c=x.c[0];return '<a class="it" href="#'+encodeURIComponent(x.t)+'"><div class="im"><img loading="lazy" src="'+im(c,"after",640)+'" alt=""><span class="n">'+x.c.length+'件</span></div><b>'+esc(x.t)+(x.c.some(nw)?'<em class="nw">NEW</em>':'')+'</b></a>'}).join("")}
+/* 2026-12-22：業務アプリで「載せる」にした工事（pubcase）を足す。前に読んだ分をすぐ出し、新しい分を読んで入れかえる */
+var G0=JSON.stringify(G),API="https://script.google.com/macros/s/AKfycbx8F7fUwGlku4gZgP2jjHjasKbTdhNsr_5Jgk9npK7BpPtPEkMxx-InSEhHoFK9vmE_/exec";
+function add(l){G=JSON.parse(G0);l.slice().reverse().forEach(function(d,i){if(!/^[\w-]{10,}$/.test(d.a)||(d.b&&!/^[\w-]{10,}$/.test(d.b)))return;var c=["n"+i,d.t,d.b?1:0,d.d,"",{b:d.b,a:d.a}],x=G.filter(function(y){return y.t===d.g})[0];if(x)x.c.unshift(c);else G.unshift({t:d.g,w:d.g==="そのほかの工事"?d.t:d.g,c:[c]})});grid()}
+var CK="ylsc-cases",C0="";try{C0=localStorage.getItem(CK)||""}catch(e){}
+grid();try{if(C0)add(JSON.parse(C0))}catch(e){}
+fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:"caseList",args:[]})}).then(function(r){return r.json()}).then(function(r){if(!r.ok||!Array.isArray(r.result))return;var s=JSON.stringify(r.result);if(s===C0)return;try{localStorage.setItem(CK,s)}catch(e){}if(!C0&&!r.result.length)return;add(r.result);if(!zOn&&location.hash)show(1)}).catch(function(){});
+function show(keep){var x=cur();
+ if(!x){$("dt").className="dt";$("ls").className="ls";return}
  $("ls").className="ls off";$("dt").className="dt on";
  var u="mitsumori.html?w="+encodeURIComponent(x.w);
  $("dt").innerHTML='<button class="back" onclick="history.back()">‹ 工事した例の一覧</button><h2>'+esc(x.t)+'</h2>'+
   '<a class="go" href="'+u+'">この工事の見積もりを相談する<small>写真を送るだけで、かんたんにお見積もり</small></a>'+
-  x.c.map(function(c){return '<div class="case"><h3>'+esc(c[1])+nw(c)+'</h3><div class="ba'+(c[2]?'':' one')+'">'+(c[2]?'<figure><img loading="lazy" data-z="'+c[0]+'_before" src="'+P+c[0]+'_before.jpg" alt="'+esc(c[4]||"ビフォー")+'"><figcaption>'+esc(c[4]||"ビフォー")+'</figcaption></figure>':'')+'<figure class="a"><img loading="lazy" data-z="'+c[0]+'_after" src="'+P+c[0]+'_after.jpg" alt="アフター"><figcaption>アフター</figcaption></figure></div></div>'}).join("")+
+  x.c.map(function(c){return '<div class="case"><h3>'+esc(c[1])+nw(c)+mh(c)+'</h3><div class="ba'+(c[2]?'':' one')+'">'+(c[2]?'<figure><img loading="lazy" data-z="'+c[0]+'_before" src="'+im(c,"before")+'" alt="'+esc(c[4]||"ビフォー")+'"><figcaption>'+esc(c[4]||"ビフォー")+'</figcaption></figure>':'')+'<figure class="a"><img loading="lazy" data-z="'+c[0]+'_after" src="'+im(c,"after")+'" alt="アフター"><figcaption>アフター</figcaption></figure></div></div>'}).join("")+
   '<a class="go" href="'+u+'">この工事の見積もりを相談する<small>写真を送るだけで、かんたんにお見積もり</small></a>';
- scrollTo(0,0)}
-addEventListener("hashchange",show);show();
+ if(keep!==1)scrollTo(0,0)}
+addEventListener("hashchange",function(){show()});show();
 /* 大きく見る：その種類の写真を全部（ビフォー→アフターの順）横に並べ、押した写真から始める。閉じるのは「✕ 閉じる」（と Esc・戻る） */
-var Z=[],zOn=false;
+var Z=Z||[],zOn=zOn||false;
 function zIdx(){var s=$("zs");return Math.max(0,Math.min(Z.length-1,Math.round(s.scrollLeft/(s.clientWidth||1))))}
 function zUp(){var i=zIdx(),z=Z[i];if(!z)return;$("zn").textContent=z.t;$("zc").textContent=(i+1)+" / "+Z.length;$("zl").disabled=i<=0;$("zr").disabled=i>=Z.length-1}
 function zGo(i,sm){var s=$("zs");s.style.setProperty("--zw",Math.max(100,s.clientWidth-8)+"px");s.scrollTo({left:i*s.clientWidth,behavior:sm?"smooth":"auto"})}
-function zOpen(key){var x=G[+location.hash.slice(1)];if(!x)return;Z=[];x.c.forEach(function(c){if(c[2])Z.push({k:c[0]+"_before",t:c[1],a:0,l:c[4]});Z.push({k:c[0]+"_after",t:c[1],a:1})});
- $("zs").innerHTML=Z.map(function(z){return '<div class="zp'+(z.a?' a':'')+'"><div><img src="'+P+z.k+'.jpg" alt=""><i>'+(z.a?'アフター':esc(z.l||'ビフォー'))+'</i></div></div>'}).join("");
+function zOpen(key){var x=cur();if(!x)return;Z=[];x.c.forEach(function(c){var T=c[1]+(mo(c)?"（"+mo(c)+"）":"");if(c[2])Z.push({k:c[0]+"_before",u:im(c,"before"),t:T,a:0,l:c[4]});Z.push({k:c[0]+"_after",u:im(c,"after"),t:T,a:1})});
+ $("zs").innerHTML=Z.map(function(z){return '<div class="zp'+(z.a?' a':'')+'"><div><img src="'+z.u+'" alt=""><i>'+(z.a?'アフター':esc(z.l||'ビフォー'))+'</i></div></div>'}).join("");
  $("zm").className="zm on";zOn=true;document.body.style.overflow="hidden";var i=0;Z.forEach(function(z,k){if(z.k===key)i=k});zGo(i);zUp();setTimeout(function(){if(zOn){zGo(i);zUp()}},80);try{history.pushState({z:1},"")}catch(_){}}
 function zClose(pop){if(!zOn)return;zOn=false;$("zm").className="zm";$("zs").innerHTML="";document.body.style.overflow="";if(!pop){try{history.back()}catch(_){}}}
 $("zs").addEventListener("scroll",function(){zUp()},{passive:true});
