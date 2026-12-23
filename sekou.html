@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>工事の内容｜(株)吉川ライフサポート設備</title>
-<meta name="theme-color" content="#2b7a4b">
+<meta name="theme-color" content="#dceff7">
 <style>
 *{box-sizing:border-box}html,body{margin:0}
 body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;background:#f6f8fa;color:#1d2321;-webkit-text-size-adjust:100%;padding:0 0 calc(40px + env(safe-area-inset-bottom))}
@@ -24,7 +24,7 @@ li button::after{content:"見積もりを頼む ›";margin-left:auto;padding-le
 .nf{text-align:center;color:#69736f;padding:20px}
 .ft{font-size:13px;color:#69736f;line-height:1.7;margin:16px 4px 0;text-align:center}
 .ft a{display:block;margin:12px auto 0;max-width:320px;padding:15px;border-radius:14px;background:#1c4385;color:#fff;font-size:17px;font-weight:800;text-decoration:none}
-</style><style>.hd{padding:calc(12px + env(safe-area-inset-top)) 16px 13px}.hd small{font-size:11px}.hd h1{font-size:20px;margin:3px 0 3px}.hd p{font-size:12.5px}</style></head><body>
+</style><style>.hd{padding:calc(12px + env(safe-area-inset-top)) 16px 13px}.hd small{font-size:11px}.hd h1{font-size:20px;margin:3px 0 3px}.hd p{font-size:12.5px}</style><link rel="stylesheet" href="top.css?v=20261223"></head><body>
 <div class="hd"><small>(株)吉川ライフサポート設備</small><h1>こんな工事ができます</h1><p>家のまわりの困りごと、まとめてお任せください。<br>工事を押すと、そのまま見積もりを頼めます。</p></div>
 <div class="wrap">
 <div class="sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="さがす（例：トイレ、ブロック塀、間取り）"></div>
@@ -66,7 +66,7 @@ function draw(q){q=(q||"").trim();var cats=[],h="";D.forEach(function(r){if(cats
   document.getElementById("list").innerHTML=h||'<p class="nf">見つかりませんでした。下のボタンから、写真を送ってご相談ください。</p>'}
 document.getElementById("q").oninput=function(){draw(this.value)};
 document.getElementById("list").onclick=function(e){var b=e.target.closest("[data-w]");if(!b)return;location.href=(b.dataset.w.indexOf("灯油")===0?"touyu.html":"mitsumori.html?w="+encodeURIComponent(b.dataset.w))};
-draw("");
+var q0="";try{q0=new URLSearchParams(location.search).get("q")||""}catch(e){}if(q0)document.getElementById("q").value=q0;draw(q0);   /* 2026-12-23：ホームページの家の図から ?q= で開く */
 })();
 </script>
 </body></html>
