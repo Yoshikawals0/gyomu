@@ -72,3 +72,9 @@ table.k{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 6px}table.
 .fix{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:center;background:rgba(255,255,255,.95);box-shadow:0 -6px 18px -8px rgba(30,60,60,.35);padding-bottom:env(safe-area-inset-bottom)}.fix a{flex:1;max-width:130px;text-align:center;padding:11px 0 12px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}.fix a.g{color:#078a3d}
 @media (prefers-reduced-motion:reduce){.trk{animation:none;left:58%}.wt path,.nw{animation:none}.full .wtr{transition:none}}
 @media (min-width:800px){.hero{height:calc(330px + 21vw)}.l1{bottom:15vw}.l2{bottom:9vw}.team{bottom:calc(7vw + 30px)}.trk{bottom:3.4vw;width:120px}}
+/* 2026-12-23：いちばん上は本物の空と山なみの写真に、会社の白抜きロゴ（logo_white.svg＝パソコン版のロゴを描き直した物） */
+.pg:before{content:"";position:absolute;left:0;right:0;top:0;height:268px;background:linear-gradient(rgba(16,60,92,.18),rgba(16,60,92,.05)),url(sea.jpg) 50% 42%/cover;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hd{padding:34px 18px 10px}.hd a{display:block}.hd img{width:100%;height:auto;filter:drop-shadow(0 2px 4px rgba(10,40,66,.75))}
+.nav{padding-bottom:66px}.nav a{color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(10,40,66,.85)}.nav a.on{background:none;border-bottom:2px solid #fff}
+.hero{height:490px}.hero h1{padding-top:44px}
+@media (min-width:800px){.pg:before{height:300px}.hero{height:calc(350px + 21vw)}}
