@@ -80,3 +80,12 @@ table.k{width:100%;border-collapse:collapse;font-size:13px;margin:0}table.k th,t
 .fix{position:fixed;z-index:8;left:50%;bottom:calc(9px + env(safe-area-inset-bottom));width:min(88%,390px);transform:translateX(-50%);display:flex;padding:3px;background:rgba(255,255,255,.96);border-radius:99px;box-shadow:0 3px 14px -3px rgba(60,65,70,.42)}
 .fix a{flex:1;padding:8px 0;border-radius:99px;text-align:center;font-size:12px;line-height:1.5;font-weight:700;color:inherit;text-decoration:none;white-space:nowrap}.fix a.g{color:#078a3d}.fix a.on{background:#dcedd6}
 body:has(input[type=text]:focus,input:not([type]):focus,textarea:focus) .fix{visibility:hidden}
+/* 2026-12-24：蛇口の先のお湯を増やし、水面に波紋と光のゆれ */
+.wt .w2{stroke-dasharray:4 7;animation-duration:.4s}
+.wt .sh{stroke-dasharray:none;animation:sh 3.4s ease-in-out infinite}
+.wt .rp{stroke-dasharray:none;transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:rp 2.1s linear infinite}.wt .r2{animation-delay:.7s}.wt .r3{animation-delay:1.4s}
+.dp circle{animation:dp .7s ease-out infinite}.dp circle:nth-child(2){animation-delay:.25s}.dp circle:nth-child(3){animation-delay:.45s}
+@keyframes rp{0%{transform:scale(.2);opacity:.95}100%{transform:scale(1.25);opacity:0}}
+@keyframes sh{0%,100%{opacity:.1;transform:translateX(-3px)}50%{opacity:.8;transform:translateX(3px)}}
+@keyframes dp{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.wt .rp,.dp circle,.wt .sh{animation:none}}
