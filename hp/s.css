@@ -89,3 +89,10 @@ body:has(input[type=text]:focus,input:not([type]):focus,textarea:focus) .fix{vis
 @keyframes sh{0%,100%{opacity:.1;transform:translateX(-3px)}50%{opacity:.8;transform:translateX(3px)}}
 @keyframes dp{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(-7px)}}
 @media(prefers-reduced-motion:reduce){.wt .rp,.dp circle,.wt .sh{animation:none}}
+/* 2026-12-25：いちばん下をイラストの桶とカピバラに。蛇口まで一続きの管・動く湯気 */
+
+.end{height:250px}
+.yg path{opacity:0;animation:yg 5.2s ease-in-out infinite}.yg path:nth-child(2){animation-delay:1.7s}.yg path:nth-child(3){animation-delay:3.3s}
+@keyframes yg{0%{opacity:0;transform:translate(0,12px)}30%{opacity:.95}60%{opacity:.8;transform:translate(3px,-6px)}100%{opacity:0;transform:translate(-2px,-22px)}}
+@media(prefers-reduced-motion:reduce){.yg path{animation:none;opacity:.8}}.wf{opacity:0;transition:opacity .5s}.full .wf{opacity:1}
+.pp:before{border-radius:0}
