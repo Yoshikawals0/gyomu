@@ -33,3 +33,8 @@ details.s>summary{font-size:14px;padding:9px 14px 9px 34px}ul{padding-left:26px}
 .back,.lnk{color:#4b7f4f}
 /* かんたん見積もり：配置はそのまま */
 .sp{max-width:370px;padding:calc(13px + env(safe-area-inset-top)) 7% 0}.sp-h{margin:0 0 62px;text-shadow:0 1px 5px rgba(10,40,66,.9)}.sp-h small,.sp-h h1{color:#fff}.sp-h h1{font-size:18px}.f{color:inherit;font-size:13.5px}
+/* 下のタブ：どのページでも出したまま（字を入れている間だけ隠す） */
+.fix{position:fixed;z-index:8;left:50%;bottom:calc(9px + env(safe-area-inset-bottom));width:min(88%,390px);transform:translateX(-50%);display:flex;padding:3px;background:rgba(255,255,255,.96);border-radius:99px;box-shadow:0 3px 14px -3px rgba(60,65,70,.42)}
+.fix a{flex:1;padding:8px 0;border-radius:99px;text-align:center;font-size:12px;line-height:1.5;font-weight:700;color:inherit;text-decoration:none;white-space:nowrap}.fix a.g{color:#078a3d}.fix a.on{background:#fbe6cd}
+body:has(input[type=text]:focus,input:not([type]):focus,textarea:focus) .fix{visibility:hidden}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
