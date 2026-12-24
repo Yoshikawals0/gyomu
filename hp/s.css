@@ -45,16 +45,6 @@ p{margin:0 0 12px}a.more{display:inline-block;margin:6px 0 0;font-weight:700;tex
 .ln .sub{display:flex;gap:22px;margin-top:8px}.ln .sub a{font-weight:700;text-underline-offset:4px;padding:6px 0}
 @media (min-width:700px){.ln .qr{display:block}.ln .qrt{display:inline}.ln .ph,.pc-hide{display:none!important}}
 /* 工事前・工事後：重ねて置いた写真 */
-.case{position:relative;margin:18px 0 34px}.case:after{content:"";display:block;clear:both}
-.case figure{position:relative;margin:0;background:#fff;padding:6px 6px 0;box-shadow:0 1px 2px rgba(30,60,60,.28),0 12px 20px -8px rgba(30,60,60,.4)}
-.case img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#edf2f2}.case figcaption{font-family:var(--ka);font-size:13px;line-height:1.9;text-align:center;color:var(--sub)}
-.case figure:first-child{width:56%;margin-left:-6px;transform:rotate(-2.6deg);z-index:1}
-.case figure.a{width:74%;margin:-13% -6px 0 auto;transform:rotate(1.2deg);z-index:2}
-.case:nth-of-type(even) figure:first-child{margin-left:auto;margin-right:-6px;transform:rotate(2.4deg)}.case:nth-of-type(even) figure.a{margin:-13% auto 0 -6px;transform:rotate(-1.3deg)}
-.case.one figure.a,.case.one:nth-of-type(even) figure.a{width:88%;margin:0;transform:rotate(-1deg)}
-.case figure:first-child:not(.a) figcaption{text-align:left;padding-left:4px}.case:nth-of-type(even) figure:first-child:not(.a) figcaption{text-align:right;padding-right:4px}
-.case .tt{margin:12px 0 0;font-family:var(--te);font-weight:600;font-size:16.5px;line-height:1.5}.case:nth-of-type(odd) .tt{text-align:right}
-.case .tt small{display:block;font-family:"Hiragino Sans",sans-serif;font-size:12px;font-weight:400;color:var(--sub)}.nw{font-style:normal;color:#d8433b;font-size:13px;margin-left:7px;animation:nwBl 3s infinite}@keyframes nwBl{0%,15%,100%{opacity:1}5.33%{opacity:.15}}
 .chips{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0 0 14px}.chips button{font:inherit;font-size:14px;border:0;background:none;color:var(--sub);padding:7px 0}.chips button.on{color:var(--leaf);font-weight:700;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5C14 2 25 6 38 4s16-1 21 0' fill='none' stroke='%232f7d43' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% 7px no-repeat}
 /* お知らせ：貼り紙 */
 .tp{position:relative;margin:50px 0 0;padding:22px 18px 14px;background:#fffdf3 repeating-linear-gradient(transparent 0 27px,#dfeaea 27px 28px);background-position:0 18px;transform:rotate(-.8deg);box-shadow:0 1px 2px rgba(30,60,60,.22),0 14px 20px -12px rgba(30,60,60,.4)}
@@ -78,40 +68,33 @@ table.k{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 6px}table.
 .nav{padding-bottom:66px}.nav a{color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(10,40,66,.85)}.nav a.on{background:none;border-bottom:2px solid #fff}
 .hero{height:490px}.hero h1{padding-top:44px}
 @media (min-width:800px){.pg:before{height:300px}.hero{height:calc(350px + 21vw)}}
-/* 2026-12-24：角をなくして、ふっくらした形に。写真は小石のような形、水道管はゆるく曲がるホース、文字は丸い書体 */
+/* 2026-12-24：角をなくして、ふっくらした形に。写真は長方形で角だけ少し丸く、水道管はまっすぐ、文字は丸い書体 */
 :root{--te:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;--ka:"Yomogi","Zen Maru Gothic",sans-serif;
- --p1:30% 24% 32% 22%/38% 32% 36% 30%;--p2:23% 31% 24% 33%/31% 38% 30% 40%;--sh:0 14px 24px -10px rgba(30,60,60,.42)}
+ --sh:0 10px 20px -12px rgba(30,60,60,.45)}
 body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;font-weight:500}
 h2,.hero h1,.ln .t,.case .tt,.tp h2,table.k th{font-weight:700}
 .nav a.on{border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5C14 2 25 6 38 4s16-1 20 0' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% 7px no-repeat}
-.case .tt small{font-family:inherit;font-weight:500}
-.team,.case figure{background:none;padding:0;box-shadow:none}
+.team{background:none;padding:0;box-shadow:none}
 .team:before,.team:after,.tp:before{content:none}
-.team img,.case img{border:5px solid #fff;box-shadow:var(--sh)}
-.team img{border-radius:9% 11% 8% 12%/27% 32% 25% 34%}
 .team figcaption{padding:3px 22px 0}
-.case img{border-radius:var(--p1)}.case figure.a img{border-radius:var(--p2)}
-.case:nth-of-type(even) img{border-radius:var(--p2)}.case:nth-of-type(even) figure.a img{border-radius:var(--p1)}
-.case figure:first-child:not(.a) figcaption{padding-left:22px}.case:nth-of-type(even) figure:first-child:not(.a) figcaption{padding-right:22px}
-/* 写真のうしろの、にじんだような色 */
-.case:before{content:"";position:absolute;z-index:0;left:-26px;top:9%;width:78%;height:62%;background:#e3f1e2;border-radius:58% 42% 47% 53%/46% 58% 42% 54%;transform:rotate(-9deg)}
-.case:nth-of-type(even):before{left:auto;right:-26px;background:#dff0f6;border-radius:42% 58% 55% 45%/56% 44% 58% 42%;transform:rotate(8deg)}
-.case .tt{position:relative;z-index:2}
-/* ゆるく曲がるホース */
-.pp,.pp:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='220'%3E%3Cg fill='none'%3E%3Cpath id='a' d='M13 -1V0C13 55 20 55 20 110S13 165 13 220v1' stroke='%23a9bcc1' stroke-width='14'/%3E%3Cpath d='M13 -1V0C13 55 20 55 20 110S13 165 13 220v1' stroke='%23dfe9eb' stroke-width='10'/%3E%3Cpath d='M11 -1V0C11 55 18 55 18 110S11 165 11 220v1' stroke='%23f7fbfb' stroke-width='4'/%3E%3C/g%3E%3C/svg%3E") 0 100%/28px 220px repeat-y}
-.pp{left:max(8px,calc(50% - 252px));width:28px}
-.pp:before{left:0;right:0;height:100%;border-radius:0;clip-path:inset(0 0 calc(100% - var(--w,0)*100%) 0);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='220'%3E%3Cg fill='none'%3E%3Cpath d='M13 -1V0C13 55 20 55 20 110S13 165 13 220v1' stroke='%2369b2cd' stroke-width='9'/%3E%3Cpath d='M11.5 -1V0C11.5 55 18.5 55 18.5 110S11.5 165 11.5 220v1' stroke='%23b4e1ef' stroke-width='3.5'/%3E%3C/g%3E%3C/svg%3E")}
-.pp i{display:none}
 /* お知らせ・地図・ボタン・下の並び */
 .tp{background:#fff9e3;padding:26px 28px 24px;border-radius:44px 60px 48px 66px/52px 44px 62px 48px;box-shadow:none}
 .tp dl{line-height:1.8}
-.map{padding:0;background:none;box-shadow:none}.map iframe{border:5px solid #fff;border-radius:52px 68px 50px 72px/60px 48px 66px 52px;box-shadow:var(--sh)}
+.map{padding:0;background:none;box-shadow:none}.map iframe{border:5px solid #fff;border-radius:16px;box-shadow:var(--sh)}
 .ln a.bt{border-radius:999px;box-shadow:0 5px 0 #b9e7cb;padding:12px 26px}.ln a.bt:active{transform:translateY(5px)}
 .ln .qr img{border-radius:0}
 .fix{border-radius:28px 28px 0 0;padding-left:8px;padding-right:8px}
 table.k th,table.k td{border-bottom:2px dotted #c3d4cd}
-/* 工事前の字は写真の上に（重なって隠れないように） */
-.case:not(.one) figure:first-child:not(.a){display:flex;flex-direction:column-reverse}
 .hero .ld{font-size:min(14px,3.2vw);letter-spacing:-.01em}.l2{bottom:62px}
 .flow>.pp{top:-12px;z-index:0}.pt>.pp{top:0;-webkit-mask-image:linear-gradient(transparent,#000 90px);mask-image:linear-gradient(transparent,#000 90px)}
 .lw input{border-radius:24px!important;padding-left:18px!important}.lgo{border-radius:999px!important}
+.nw{font-style:normal;color:#d8433b;font-size:13px;margin-left:7px;animation:nwBl 3s infinite}@keyframes nwBl{0%,15%,100%{opacity:1}5.33%{opacity:.15}}
+.team{transform:translateX(-50%)}.team[style]{transform:none!important}.team img{border:4px solid #fff;border-radius:14px;box-shadow:var(--sh)}
+.map{transform:none}.tp{transform:none;border-radius:28px}
+.pp{border-radius:7px 7px 0 0}.pp i{border-radius:6px}
+/* 工事前・工事後：LINE の「工事した例」と同じ、横に2枚ならべた形 */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:9px 8px;margin:0 -8px 16px 0;padding:12px;background:#fff;border-radius:22px;box-shadow:0 2px 14px -4px rgba(30,60,60,.28)}
+.case.one{grid-template-columns:1fr}
+.case .tt{grid-column:1/-1;order:-1;margin:0;font-family:var(--te);font-size:16px;line-height:1.5}.case .tt small{display:block;font-size:12.5px;color:var(--sub)}
+.case figure{position:relative;margin:0}.case img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#edf2f2}
+.case figcaption{position:absolute;left:6px;top:6px;padding:1px 10px;border-radius:20px;background:rgba(38,65,58,.72);color:#fff;font-size:12px;font-weight:700;line-height:1.7}
