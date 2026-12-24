@@ -1,19 +1,35 @@
 @import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap");
-/* 2026-12-23：お客様向けページの上のベタ塗りの帯をやめ、ホームページと同じ空と山の景色に（touyu・sekou・sekourei・chumon） */
-body{background:linear-gradient(#dceff7 0,#f3fafc 260px,#fff 520px) no-repeat #fff}
-.hd,.hd.k{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 70' preserveAspectRatio='none'%3E%3Cpath d='M0 30C60 6 96 20 150 12s84-16 150 0 90 20 150 6 104-20 160-6 100 14 150 2v56H0z' fill='%23b5d6dd'/%3E%3Cpath d='M0 48c90-20 160 2 250-8s170-14 260-2 170 2 250-6v38H0z' fill='%23a9d0ab'/%3E%3Cpath d='M0 62c120-12 240 2 380-4s260-8 380 0v12H0z' fill='%23fff'/%3E%3C/svg%3E") bottom/100% 56px no-repeat;color:#26413a;padding-bottom:60px}
-.hd small{opacity:1;color:#4d625a}.hd h1{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;font-weight:600;font-size:25px;letter-spacing:.02em}.hd p{opacity:1;color:#4d625a}
-.dueb{background:none;border:0;border-radius:0;padding:4px 4px 10px;border-bottom:2px dashed #b9cac5}.dueb .l{color:#4d625a}.dueb .d{color:#26413a}
-.hl .s{color:#2f6f8a}.kd button[aria-pressed=true]{border-color:#2f7d43;background:#eef7f0;color:#1f5e31;box-shadow:0 0 0 3px rgba(47,125,67,.15)}.kd button[aria-pressed=true] small{color:#1f5e31}
-.ft a{background:#fff;color:#1f5e31;border:2px solid #2f7d43;box-shadow:3px 4px 0 #cfe6d3}
-.it,.case{border:0;box-shadow:0 1px 2px rgba(30,60,60,.25),0 10px 16px -8px rgba(30,60,60,.35)}.it{border-radius:4px;padding:5px 5px 0;transform:rotate(-.7deg)}.it:nth-child(even){transform:rotate(.8deg)}.case{border-radius:6px}.it .n,.ba figcaption,.ba figure.a figcaption{background:rgba(38,65,58,.72)}
-/* 2026-12-24：ホームページに合わせて、丸い書体と角のないふっくらした形に */
-body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",Meiryo,sans-serif}.hd h1{font-weight:700}
-.sr input,.hbtn,.ok,.btn2 button,.lb,.go,.ft a{border-radius:999px}.ft a{box-shadow:0 5px 0 #cfe6d3}
-details.c{border:0;border-radius:30px 26px 32px 24px/28px 32px 26px 30px;box-shadow:0 6px 16px -8px rgba(30,60,60,.35)}details.c:nth-of-type(even){border-radius:25px 32px 25px 31px/31px 26px 31px 27px}
-.c>summary i{width:15px;height:15px;border-radius:55% 45% 50% 50%/48% 55% 45% 52%}
-li button{border:0;border-radius:20px}.card,.case{border:0;border-radius:28px 24px 30px 25px;box-shadow:0 6px 16px -8px rgba(30,60,60,.35)}
-input[type=text],textarea,.kd button,.add{border-radius:18px}.ov .b{border-radius:30px}
-.it{border-radius:18px;padding:6px 6px 2px;transform:none!important}.it img,.ph .t,.zp img,.ba img{border-radius:10px}
-.ba figcaption,.zp i{border-radius:20px}
-.it *:not(.n):not(i){background-color:transparent}.hd p{font-size:min(13px,3.3vw)}
+/* 2026-12-24：お客様向けページ（touyu・sekou・sekourei・chumon・mitsumori）をホームページと同じ雰囲気に。上は四国中央市の山と海の写真、丸い文字、左右に余白をとってコンパクトに */
+body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;font-weight:500;color:#4a3f36;background:none;position:relative}
+body:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:148px;background:linear-gradient(rgba(16,60,92,.22),rgba(16,60,92,.04)),url(hp/sea.jpg) 50% 60%/cover;-webkit-mask-image:linear-gradient(#000 48%,transparent);mask-image:linear-gradient(#000 48%,transparent)}
+html{background:#fffaf2}
+.hd,.hd.k{background:none;color:#fff;padding:calc(15px + env(safe-area-inset-top)) 7% 58px;text-shadow:0 1px 5px rgba(10,40,66,.9)}
+.hd small{opacity:1;font-size:10.5px}.hd h1{font-weight:700;font-size:18px;letter-spacing:.03em}.hd p{opacity:1;font-size:11.5px}
+.wrap{width:86%;max-width:390px;padding:0}
+.ex,.cnt,.nt,.nf,.ft,.note{color:#85776a}
+/* 入れる所・押す所 */
+.card{border:0;border-radius:14px;background:#fff;box-shadow:0 1px 8px rgba(120,90,60,.13)}
+input[type=text],textarea,.f input[type=text],.f textarea,.pbox{border:1px solid #dccfbe;border-radius:10px}
+.padd{border-color:#dcc7a6}
+.ok{width:auto;min-width:104px;margin:4px 0 0 auto;padding:8px 24px;font-size:14.5px;letter-spacing:.06em;border-radius:99px;border-width:1px}.ok.on,.acts .ok.on,.btn2 button.go{background:#eb9a3c;border-color:#eb9a3c;color:#fff;box-shadow:none}
+.acts .ok{padding:8px 24px;font-size:14.5px;border-radius:99px}
+.btn2{display:flex;align-items:center;justify-content:flex-end;gap:8px}.btn2 button{min-width:84px;padding:8px 18px;font-size:14.5px;border-radius:99px;border-width:1px}
+.ov .b{max-width:300px;padding:20px 20px 16px;border-radius:18px}
+.dueb{background:none;border:0;border-bottom:2px dotted #e2d3bf;border-radius:0;padding:2px 2px 7px}.dueb .l{color:#85776a}.dueb .d{color:#4a3f36;font-size:16px}
+.hbtn{color:#4a3f36;border:1px solid #dccfbe;border-radius:99px;font-size:12px;padding:5px 12px}.hl .s{color:#b8651f}
+.kd button{border:1px solid #dccfbe;border-radius:12px;font-size:14.5px;padding:7px 2px;color:#4a3f36}.kd button[aria-pressed=true]{border-color:#eb9a3c;background:#fff3e2;color:#a4581a;box-shadow:0 0 0 2px rgba(235,154,60,.2)}.kd button[aria-pressed=true] small{color:#a4581a}
+.lb,a.go{width:fit-content;margin:10px auto;padding:9px 22px;font-size:14px;border-radius:99px}
+/* できる工事 */
+.sr input{border:1px solid #dccfbe;border-radius:99px;font-size:16px;padding:7px 14px 7px 40px}
+details.c{border:0;border-radius:14px;margin:0 0 7px;box-shadow:0 1px 8px rgba(120,90,60,.13)}details.c>summary{font-size:15px;font-weight:700;padding:9px 14px}
+.c>summary i{width:11px;height:11px;border-radius:50%;opacity:.75}details>summary::after{font-size:19px}
+details.s>summary{font-size:14px;padding:9px 14px 9px 34px}ul{padding-left:26px}li button{border:0;border-radius:10px;background:#fbf4ea;font-size:13.5px;padding:8px 11px;margin:0 0 5px}li button::after{color:#4b7f4f;font-size:11px}
+.ft{font-size:12px}.ft a{width:fit-content;margin:8px auto 0;padding:8px 22px;background:#fff;color:#4b7f4f;border:1.5px solid #4b7f4f;border-radius:99px;font-size:14px;font-weight:700}
+/* 工事した例：貼った写真のように */
+.it,.ba figure{background:#fff;border:0;border-radius:3px;padding:5px;box-shadow:0 1px 2px rgba(90,65,40,.28),0 9px 16px -9px rgba(90,65,40,.5)}
+.grid{gap:14px 11px}.it{transform:rotate(-.9deg)}.it:nth-child(even){transform:rotate(1deg)}.it b{font-size:13px;font-weight:700;padding:6px 5px 4px}
+.it img,.ba img{border-radius:2px}.it .n,.ba figcaption,.ba figure.a figcaption{background:rgba(74,63,54,.7);border-radius:20px;font-weight:700}.ba figcaption{left:9px;top:9px;font-size:11px}
+.case{background:none;border:0;box-shadow:none;padding:0;margin:0 0 24px}.ba{gap:7px}.ba figure{transform:rotate(-1.2deg)}.ba figure.a{transform:rotate(1.1deg);margin-top:5px}
+.back,.lnk{color:#4b7f4f}
+/* かんたん見積もり：配置はそのまま */
+.sp{max-width:370px;padding:calc(13px + env(safe-area-inset-top)) 7% 0}.sp-h{margin:0 0 62px;text-shadow:0 1px 5px rgba(10,40,66,.9)}.sp-h small,.sp-h h1{color:#fff}.sp-h h1{font-size:18px}.f{color:inherit;font-size:13.5px}
