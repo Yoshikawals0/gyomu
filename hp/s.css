@@ -2,7 +2,7 @@
 /* 2026-12-24：四国中央市の山と海の写真からそのまま続くページ。貼った写真、お湯の通る管、いちばん下はお風呂 */
 :root{--ink:#36474f;--sub:#6b7c83;--leaf:#4b7f4f;--paper:#fbfdfb;--te:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;--ka:"Yomogi","Zen Maru Gothic",sans-serif;--print:0 1px 2px rgba(40,65,80,.28),0 9px 16px -9px rgba(40,65,80,.5)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--te);font-weight:500;color:var(--ink);line-height:1.75;font-size:14px;background:linear-gradient(#eaf5fa,#fff 900px,#fff 60%,#eaf4e6) var(--paper);overflow-x:hidden}
+body{margin:0;min-height:100vh;font-family:var(--te);font-weight:500;color:var(--ink);line-height:1.75;font-size:14px;background:linear-gradient(#eaf5fa,#fff 900px,#fff 60%,#eaf4e6) var(--paper);overflow-x:hidden}
 a{color:var(--leaf)}img,svg{display:block}p{margin:0 0 10px}
 .pg{position:relative;overflow:hidden}
 .pg:before{content:"";position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(rgba(16,60,92,.16),rgba(16,60,92,0) 60%),url(sea.jpg) 50% 62%/cover;-webkit-mask-image:linear-gradient(#000 58%,transparent 96%);mask-image:linear-gradient(#000 58%,transparent 96%)}
