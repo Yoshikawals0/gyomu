@@ -104,3 +104,4 @@ body:has(input[type=text]:focus,input:not([type]):focus,textarea:focus) .fix{vis
 .trio .pr:nth-child(4){grid-column:7/13;grid-row:3;transform:rotate(-1.8deg);margin-top:-102px;z-index:3}
 .trio .pr:nth-child(3){z-index:2}
 .trio .pr:nth-child(1){z-index:5}.trio .pr:nth-child(2){z-index:4}.trio .pr:nth-child(4){z-index:3}
+.sk{display:flex;justify-content:space-between;gap:10px;padding:1px 0}.sk b{font-weight:500;white-space:nowrap}
