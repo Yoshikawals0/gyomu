@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>タップで振動（試し）</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;background:#f6f8fa;color:#26302c;padding:14px 12px 80px;max-width:460px;margin:0 auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+h1{font-size:20px;margin:4px 0}h2{font-size:17px;margin:26px 0 4px;color:#2557a7}p{font-size:14px;line-height:1.6;margin:4px 0;color:#4d5a6b}
+.seg{display:flex;background:#e9edf0;border-radius:12px;padding:3px;margin-top:8px;gap:3px}
+.seg .it{position:relative;flex:1;text-align:center;font-size:16px;font-weight:700;padding:12px 4px;border-radius:10px;overflow:hidden}
+.seg .it.on{background:#e3f1e8;outline:1.5px solid #2b7a4b}
+.bt{position:relative;display:block;margin-top:8px;text-align:center;font-size:16px;font-weight:700;padding:14px;border-radius:12px;border:1px solid #c3ccd4;background:#fff;overflow:hidden}
+.bt.fl{background:#fff3d6}
+/* 1：スイッチそのものを大きくして上にかぶせる */
+.cov1{position:absolute;left:50%;top:50%;width:51px;height:31px;margin:-15px 0 0 -25px;transform:scale(4.2,2.4);opacity:.01}
+/* 2：上にかぶせた label を押す（スイッチは label の中で小さく） */
+.cov2{position:absolute;inset:0;opacity:.01;overflow:hidden}.cov2 input{position:absolute;left:0;top:0}
+/* 3：label を押す（スイッチは画面の外） */
+.cov3{position:absolute;inset:0}.off{position:fixed;left:-300px;top:0;opacity:0}
+#log{position:fixed;left:0;right:0;bottom:0;background:#26302c;color:#fff;font-size:14px;font-weight:700;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.vis{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:15px;font-weight:700}
+</style></head><body>
+<h1>タップで振動（試し）</h1>
+<p>3つの作り方があります。それぞれの切り替えとボタンを押して、<b>振動するか</b>と<b>ちゃんと切り替わるか</b>を見てください。</p>
+<label class="vis">見本：本物のスイッチ <input type="checkbox" switch></label>
+
+<h2>作り方 1</h2>
+<div class="seg" data-g="1"><div class="it on">完了済み<input class="cov1" type="checkbox" switch></div><div class="it">施工中<input class="cov1" type="checkbox" switch></div></div>
+<div class="bt" data-b="1">ボタン 1<input class="cov1" type="checkbox" switch></div>
+
+<h2>作り方 2</h2>
+<div class="seg" data-g="2"><div class="it on">完了済み<label class="cov2"><input type="checkbox" switch></label></div><div class="it">施工中<label class="cov2"><input type="checkbox" switch></label></div></div>
+<div class="bt" data-b="2">ボタン 2<label class="cov2"><input type="checkbox" switch></label></div>
+
+<h2>作り方 3</h2>
+<div class="seg" data-g="3"><div class="it on">完了済み<label class="cov3" for="s3a"></label></div><div class="it">施工中<label class="cov3" for="s3b"></label></div></div>
+<div class="bt" data-b="3">ボタン 3<label class="cov3" for="s3c"></label></div>
+<input class="off" id="s3a" type="checkbox" switch><input class="off" id="s3b" type="checkbox" switch><input class="off" id="s3c" type="checkbox" switch>
+
+<div id="log">まだ押していません</div>
+<script>
+let n=0;const log=document.getElementById("log"),say=t=>{n++;log.textContent=n+"回目："+t};
+function act(host,way){if(!host)return;if(host.classList.contains("it")){[...host.parentNode.children].forEach(x=>x.classList.toggle("on",x===host));say("作り方"+way+"　「"+host.firstChild.textContent+"」に切り替え")}
+  else{host.classList.add("fl");setTimeout(()=>host.classList.remove("fl"),250);say("作り方"+way+"　ボタンを押した")}}
+document.addEventListener("change",e=>{const t=e.target;if(!t.matches||!t.matches("input[switch]"))return;
+  if(t.id&&/^s3/.test(t.id)){const l=document.querySelector('label[for="'+t.id+'"]');act(l&&l.parentNode,3);return}
+  const h=t.closest(".it,.bt");if(h)act(h,t.classList.contains("cov1")?1:2)});
+</script></body></html>
