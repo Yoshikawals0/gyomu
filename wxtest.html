@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>振動と天気の動き（試し）</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;background:#f6f8fa;color:#26302c;padding:14px 12px 60px;max-width:460px;margin:0 auto;-webkit-user-select:none;user-select:none}
+h1{font-size:20px;margin:4px 0 4px}h2{font-size:16px;margin:24px 0 6px}p{font-size:14px;line-height:1.6;margin:4px 0;color:#4d5a6b}
+.wx{background:rgba(93,103,99,.07);border-radius:12px;overflow:hidden}
+.s{display:flex;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}.s::-webkit-scrollbar{display:none}
+.dg{display:flex;flex:none}.day{position:sticky;left:0;z-index:2;flex:none;width:38px;background:#eef0f2;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:#5d6763;line-height:1.25}
+.day i{font-style:normal;font-size:9.5px;font-weight:500}.day em{font-style:normal;font-size:9px;color:#c9655c}
+.hr{flex:none;width:58px;text-align:center;padding:3px 0 4px}.hr.past{opacity:.45;filter:grayscale(1)}.hr.now{background:rgba(43,122,75,.1)}
+.hr .t{font-size:14px;font-weight:700;color:#5d6763}.hr .t small{font-size:9.5px;font-weight:400}.hr .ic{font-size:15px;line-height:18px}.hr .tp{font-size:15px}.hr .tp small{font-size:11px}.hr .m{font-size:11px;color:#6a706c}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}button{font:inherit;font-size:15.5px;font-weight:700;padding:13px 8px;border-radius:12px;border:1px solid #c3ccd4;background:#fff;color:#26302c}
+button small{display:block;font-size:11.5px;font-weight:500;color:#6a706c}
+.pick button[aria-pressed=true]{background:#e3f1e8;border-color:#2b7a4b}
+#log{font-size:13px;color:#2b7a4b;min-height:20px;margin-top:6px;font-weight:700}#info{font-size:11.5px;color:#6a706c;word-break:break-all;margin-top:16px}
+.vis{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;font-weight:700}.vis input{width:60px;height:34px}
+</style></head><body>
+<h1>振動と天気の動き（試し）</h1>
+<p>天気の数字は見本です。振動の出し方を4つ用意しました。どれで振動するか教えてください。</p>
+<h2>1　まず、これを指で切り替えてください</h2>
+<p>iPhone 本体のスイッチです。これで手ごたえが無ければ、iPhone の設定（サウンドと触覚 → システムの触覚）がオフか、対応していない機種です。</p>
+<label class="vis">本物のスイッチ <input type="checkbox" switch></label>
+<h2>2　出し方を選んで、ボタンを押す</h2>
+<div class="btns pick" id="pick">
+<button data-m="A" aria-pressed="true">A<small>かくしたスイッチ</small></button>
+<button data-m="B" aria-pressed="false">B<small>毎回作り直す</small></button>
+<button data-m="C" aria-pressed="false">C<small>画面の中に置く</small></button>
+<button data-m="D" aria-pressed="false">D<small>Android の振動</small></button></div>
+<div class="btns"><button id="t1">カチッ（1回）</button><button id="t3">カチ・カチ・カチ</button><button id="tl">0.5秒後にカチッ<small>指を離した後でも出るか</small></button><button id="tp">押した瞬間にカチッ<small>指を付けた時</small></button></div>
+<div id="log"></div>
+<h2>3　天気の帯（選んだ出し方で）</h2>
+<p>さっと流すと今の時間で止まります。止まる時に振動するか見てください。</p>
+<div class="wx"><div class="s" id="a"></div></div>
+<div class="btns"><button id="hm">今の時間に戻す</button></div>
+<div id="info"></div>
+<script>
+const WD="日月火水木金土";let M="A",cnt=0,elA=null,elC=null;const log=document.getElementById("log");
+function mk(css){const l=document.createElement("label");l.setAttribute("aria-hidden","true");l.style.cssText=css;l.innerHTML='<input type="checkbox" switch tabindex="-1">';return l}
+function tick(){cnt++;log.textContent="合図を出しました（"+M+"・"+cnt+"回目）";try{
+  if(M==="D"){if(navigator.vibrate)navigator.vibrate(8);else log.textContent="この機種は D（Android の振動）が使えません";return}
+  if(M==="A"){if(!elA){elA=mk("position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden");document.body.appendChild(elA)}elA.click();return}
+  if(M==="B"){const l=mk("display:none");document.head.appendChild(l);l.click();document.head.removeChild(l);return}
+  if(M==="C"){if(!elC){elC=mk("position:fixed;right:6px;bottom:6px;opacity:.02;pointer-events:none");document.body.appendChild(elC)}elC.click();return}}catch(e){log.textContent="エラー："+e.message}}
+function build(id){const s=document.getElementById(id),now=new Date();now.setMinutes(0,0,0);let h="",pd="";
+  for(let k=-72;k<40;k++){const d=new Date(now.getTime()+k*3600e3),ds=d.toDateString(),hh=d.getHours();
+    if(ds!==pd){const n=Math.round((new Date(ds)-new Date(now.toDateString()))/864e5);h+=(pd?"</div>":"")+`<div class="dg"><div class="day"><span>${d.getMonth()+1}月${d.getDate()}日</span><i>(${WD[d.getDay()]})</i>${n>=0&&n<=2?`<em>${["今日","明日","あさって"][n]}</em>`:""}</div>`;pd=ds}
+    const tp=Math.round(8+5*Math.sin((hh-9)/24*6.28)+Math.sin(k/7)*2),r=(k+80)%19<3,ic=r?"☂":(hh<6||hh>17?"☁":"☀");
+    h+=`<div class="hr${k===0?" now":k<0?" past":""}"><div class="t">${hh}<small>時</small></div><div class="ic" style="color:${r?"#2f78d6":ic==="☀"?"#f0642d":"#6ea6d6"}">${ic}</div><div class="tp">${tp}<small>℃</small></div><div class="m">${r?"1.5":"0"}mm ${2+((k+90)%4)}m</div></div>`}
+  s.innerHTML=h+"</div>";snap(s);goHome(s)}
+function home(s){const nw=s.querySelector(".now"),d=nw.parentNode.querySelector(".day");return Math.max(0,Math.round(s.scrollLeft+nw.getBoundingClientRect().left-s.getBoundingClientRect().left-d.getBoundingClientRect().width))}
+function goHome(s){s._home=home(s);s._lock=Date.now()+350;s.scrollLeft=s._home;s._prev=s.scrollLeft}
+function snap(s){let touching=false;s._prev=0;s.addEventListener("touchstart",()=>{touching=true},{passive:true});["touchend","touchcancel"].forEach(n=>s.addEventListener(n,()=>{touching=false},{passive:true}));
+  s.addEventListener("scroll",()=>{const h=s._home;let cur=s.scrollLeft;if(h==null||Date.now()<(s._lock||0)){s._prev=cur;return}
+    if(Math.abs(s._prev-h)>1.5&&(s._prev-h)*(cur-h)<=0){if(!touching){s.style.overflowX="hidden";s.scrollLeft=h;s._lock=Date.now()+140;setTimeout(()=>{s.style.overflowX="";s.scrollLeft=h;s._prev=s.scrollLeft},60);cur=h}tick()}
+    s._prev=cur},{passive:true})}
+build("a");
+document.getElementById("pick").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;M=b.dataset.m;[...b.parentNode.children].forEach(x=>x.setAttribute("aria-pressed",x===b))});
+document.getElementById("t1").onclick=tick;document.getElementById("t3").onclick=()=>{tick();setTimeout(tick,120);setTimeout(tick,240)};
+document.getElementById("tl").onclick=()=>setTimeout(tick,500);document.getElementById("tp").addEventListener("pointerdown",tick);
+document.getElementById("hm").onclick=()=>goHome(document.getElementById("a"));
+document.getElementById("info").textContent="この機種："+navigator.userAgent+"／vibrate "+(navigator.vibrate?"あり":"なし")+"／"+(matchMedia("(display-mode:standalone)").matches||navigator.standalone?"ホーム画面のアプリ":"ブラウザ");
+</script></body></html>
