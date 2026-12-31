@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>かんたん見積もり｜(株)吉川ライフサポート設備</title>
+<title>LINEで かんたん見積もり｜(株)吉川ライフサポート設備</title>
 <meta name="theme-color" content="#2f74bd">
 <style>
 *{box-sizing:border-box}html,body{margin:0}
@@ -66,10 +66,11 @@ body{background:#f6f8fa;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
 .acts .ok{width:auto;display:inline-block;padding:10px 26px;font-size:16px;letter-spacing:.05em;border-radius:10px;margin:0}
 .acts .ok.on{background:#e0961a;border-color:#e0961a;box-shadow:none}
 #cf{padding-bottom:10px}#cf .card{padding:10px 12px;margin:0 0 8px;box-shadow:none;border-color:#d5dad7;border-radius:10px}#cf .cfh{font-size:15px}#cf .ph{grid-template-columns:repeat(4,1fr);gap:5px}
-.done{padding:16px 14px!important}.nmw{position:relative;display:block}.nmw .sama{position:absolute;top:calc(50% + 1px);transform:translateY(-50%);font-size:16px;font-weight:400;color:#1d2321;pointer-events:none}.nmw .nmm{position:absolute;visibility:hidden;white-space:pre;font-size:16px;font-weight:400;font-family:inherit}</style><link rel="stylesheet" href="top.css?v=20261224g"></head><body>
-<div class="sp"><div class="sp-h"><small>(株)吉川ライフサポート設備</small><h1>かんたん見積もり</h1></div>
+.done{padding:16px 14px!important}.nmw{position:relative;display:block}.nmw .sama{position:absolute;top:calc(50% + 1px);transform:translateY(-50%);font-size:16px;font-weight:400;color:#1d2321;pointer-events:none}.nmw .nmm{position:absolute;visibility:hidden;white-space:pre;font-size:16px;font-weight:400;font-family:inherit}/* 2026-12-31 LINE でやり取りすることが先に分かるように */.lnh{padding-top:14px;margin:0 0 16px;font-size:13px;line-height:1.65}.lnh b{color:#078a3d}.lnh .st{display:block;margin-top:7px}.lnh .st span{display:block;padding-left:1.5em;text-indent:-1.5em}.cfn{text-align:center;font-size:12.5px;line-height:1.6;margin:0 0 4px;color:#36474f}.done .s1{font-size:13px;color:#6b7c83;margin:2px 0 0}.done h2{font-size:19px;line-height:1.5;margin:4px 0 8px}.done .wr{text-align:left;font-size:13.5px;line-height:1.7;margin:0 0 6px}.done .wr b{color:#b8561f}.done ol{text-align:left;margin:12px 0 0;padding-left:1.5em;font-size:13px;line-height:1.75}.done .no small{display:block;font-size:11px;letter-spacing:0;font-weight:700;color:#6b7c83}</style><link rel="stylesheet" href="top.css?v=20261224g"></head><body>
+<div class="sp"><div class="sp-h"><small>(株)吉川ライフサポート設備</small><h1>LINEで かんたん見積もり</h1></div>
 <div id="cf" hidden></div>
 <div id="main">
+  <div class="lnh">お見積もりとご連絡は、<b>すべてLINE</b>でお送りします。<br>LINEをお使いの方がご利用いただけます。<span class="st"><span>① 下に入力して送る</span><span>② LINEで受付番号を送る（これで完了）</span><span>③ LINEにお見積もりが届く</span></span></div>
   <label class="f">お名前<span class="nmw"><input type="text" id="nm" autocomplete="name" maxlength="40"><span class="sama" id="sama" hidden>様</span><span class="nmm" id="nmm" aria-hidden="true"></span></span></label>
   <div class="f">写真（<span id="cnt">0</span>枚）
     <div class="pbox"><button type="button" class="padd" id="addb">＋<small>追加</small></button><div class="ph" id="ph"></div></div>
@@ -110,7 +111,7 @@ $("ok").onclick=function(){
     +'<div class="card"><p class="cfl">内容</p><div class="cfv'+(bd?'':' no')+'">'+(bd?esc(bd):'（写真で確認）')+'</div></div>'
     +'<div class="card"><p class="cfl">写真</p>'+(files.length?'<div class="ph">'+files.map(function(f){return '<div class="t"><img src="'+f.u+'" alt=""></div>'}).join("")+'</div><p class="cnt">'+files.length+' 枚</p>':'<div class="cfv no">なし</div>')+'</div>'
     +(w.length?'<div class="card"><p class="cfl">ご希望</p><div class="cfv">'+esc(w.join("\n"))+'</div></div>':'')
-    +'<p class="cfq">この内容で送信しますか？</p><div class="btn2"><button type="button" id="cfno">戻る</button><button type="button" class="go" id="cfok">OK</button></div>';
+    +'<p class="cfq">この内容で送信しますか？</p><p class="cfn">このあと、LINEで受付番号を送ると完了です。</p><div class="btn2"><button type="button" id="cfno">戻る</button><button type="button" class="go" id="cfok">OK</button></div>';
   $("main").hidden=true;$("cf").hidden=false;window.scrollTo(0,0);
   $("cfno").onclick=function(){$("cf").hidden=true;$("main").hidden=false;window.scrollTo(0,0)};
   $("cfok").onclick=function(){send(nm,bd)}};
@@ -123,7 +124,7 @@ function send(nm,bd){
   next().then(function(){return call("custReq",[{name:nm,body:bd+($("c0").checked||$("c1").checked||$("c2").checked?"\n\n【ご希望】"+[$("c0").checked?"写真だけで簡単見積もり":"",$("c1").checked?"下見に来てほしい":"",$("c2").checked?"ほかにも相談したいことがある":""].filter(Boolean).join("・"):""),photos:ids}])}).then(function(r){try{if(r&&r.tk)localStorage.setItem("ylsc-tk",r.tk)}catch(e){}
     var o=$("ov");if(o)o.remove();$("cf").hidden=true;$("main").hidden=false;
     var url="https://line.me/R/oaMessage/@365qfwrx/?"+encodeURIComponent("かんたん見積もり 受付番号 "+r.no);
-    $("main").innerHTML='<div class="card done"><div class="ck">✓</div><h2>受け付けました</h2><div class="no">'+r.no+'</div><p>受付番号です。<br>下のボタンを押して、LINE のトークで<br>そのまま「送信」してください。</p><a class="lb" href="'+url+'">LINE で受付番号を送る</a><p style="font-size:13.5px;color:#69736f;margin-top:14px">内容を確認して、担当者から LINE でご連絡します。<br>ありがとうございました。</p></div>';
+    $("main").innerHTML='<div class="card done"><p class="s1">内容は届きました</p><h2>あと1つで完了です</h2><p class="wr"><b>LINEで一度、送信をお願いします。</b><br>LINEの仕組みで、お客様から先に送っていただかないと、こちらからは送れない仕様です。</p><div class="no"><small>受付番号</small>'+r.no+'</div><a class="lb" href="'+url+'">LINEで受付番号を送る</a><ol><li>ボタンを押すと、LINEが開きます</li><li>はじめての方は、友だち追加をしてください</li><li>番号が入っているので、そのまま「送信」を押してください</li></ol><p style="font-size:12.5px;color:#6b7c83;margin:12px 0 0">番号が届いたら、LINEでお返事します。</p></div>';
     window.scrollTo(0,0);busy=false
   }).catch(function(e){busy=false;ov('<b style="font-size:18px">送信できませんでした</b><p>電波の良い所で、もう一度「OK」を押してください。</p><button type="button" class="ok on" id="ovx" style="margin-top:14px">閉じる</button>');$("ovx").onclick=function(){$("ov").remove()}})}
 paint();

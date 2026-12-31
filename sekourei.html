@@ -59,7 +59,7 @@ body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu G
  <div class="ls" id="ls"><div class="grid" id="g"></div>
   <p class="note">写真のない工事も承っております。</p>
   <a class="lnk" href="sekou.html">こんな工事ができます ›</a>
-  <a class="lnk" href="mitsumori.html">かんたん見積もりを依頼する ›</a>
+  <a class="lnk" href="mitsumori.html">LINEで かんたん見積もり ›</a>
  </div>
  <div class="dt" id="dt"></div>
 </div>
@@ -117,7 +117,7 @@ function show(keep){var x=cur();
  var u="mitsumori.html?w="+encodeURIComponent(x.w);
  $("dt").innerHTML='<button class="back" onclick="history.back()">‹ 工事した例の一覧</button><h2>'+esc(x.t)+'</h2>'+
   x.c.map(function(c){return '<div class="case"><h3>'+esc(c[1])+nw(c)+mh(c)+'</h3><div class="ba'+(c[2]?'':' one')+'">'+(c[2]?'<figure><img loading="lazy" data-z="'+c[0]+'_before" src="'+im(c,"before")+'" alt="'+esc(c[4]||"ビフォー")+'"><figcaption>'+esc(c[4]||"ビフォー")+'</figcaption></figure>':'')+'<figure class="a"><img loading="lazy" data-z="'+c[0]+'_after" src="'+im(c,"after")+'" alt="アフター"><figcaption>アフター</figcaption></figure></div></div>'}).join("")+
-  '<a class="go" href="'+u+'">この工事の見積もりを相談する<small>写真を送るだけで、かんたんにお見積もり</small></a>';
+  '<a class="go" href="'+u+'">この工事の見積もりを相談する<small>LINEでお見積もりをお送りします</small></a>';
  if(keep!==1)scrollTo(0,0)}
 addEventListener("hashchange",function(){show()});show();
 /* 大きく見る：その種類の写真を全部（ビフォー→アフターの順）横に並べ、押した写真から始める。閉じるのは「✕ 閉じる」（と Esc・戻る） */
